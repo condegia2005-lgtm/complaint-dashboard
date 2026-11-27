@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -157,6 +157,10 @@ export function DataManager(props: Props) {
   } = props;
   const [dragging, setDragging] = useState(false);
   const inputId = useId();
+  const reviewRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (pending) reviewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [pending?.name, pending?.rows]);
   const profile = pending?.profile ?? currentProfile;
   const mappedFields = pending
     ? FIELD_DEFS.filter((field) => field.key !== "id" && Boolean(pending.mapping[field.key]))
@@ -226,7 +230,7 @@ export function DataManager(props: Props) {
       </Card>
 
       {pending ? (
-        <>
+        <div ref={reviewRef} className="space-y-4 scroll-mt-24">
           <Card
             title={`Review import · ${pending.name}`}
             description="Nothing has changed yet. Review quality, map fields, then confirm or cancel."
@@ -257,6 +261,20 @@ export function DataManager(props: Props) {
                   intentional.
                 </p>
               )}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button
+                className="btn-primary"
+                disabled={!pending.rows.length || mappedFields.length === 0}
+                onClick={onConfirm}
+              >
+                Confirm import & analyze
+                <ArrowRight size={14} />
+              </button>
+              <button className="btn-secondary" onClick={onCancel}>
+                <X size={14} />
+                Cancel
+              </button>
             </div>
           </Card>
 
@@ -330,7 +348,7 @@ export function DataManager(props: Props) {
               columns={pending.profile.columns.map((column) => column.name)}
             />
           </Card>
-        </>
+        </div>
       ) : currentProfile ? (
         <>
           <Card

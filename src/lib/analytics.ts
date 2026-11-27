@@ -44,7 +44,17 @@ export async function load(f: File | string): Promise<Row[]> {
   if (!firstSheet) throw new Error("The workbook does not contain a worksheet.");
   const sheet = workbook.Sheets[firstSheet];
   if (!sheet) throw new Error("The first worksheet could not be read.");
-  return XLSX.utils.sheet_to_json<Row>(sheet);
+  const grid = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, blankrows: false });
+  let headerRow = 0;
+  let best = -1;
+  grid.slice(0, 20).forEach((cells, index) => {
+    const textCells = (cells ?? []).filter((c) => typeof c === "string" && c.trim()).length;
+    if (textCells > best) {
+      best = textCells;
+      headerRow = index;
+    }
+  });
+  return XLSX.utils.sheet_to_json<Row>(sheet, { range: headerRow, defval: "" });
 }
 
 export const monthKey = (value: unknown): string => {

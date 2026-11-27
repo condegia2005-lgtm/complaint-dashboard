@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -163,6 +163,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const globalFileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -1246,10 +1247,25 @@ function App() {
             )}
             <button
               className={page === 5 ? "btn-primary" : "btn-secondary"}
-              onClick={() => setPage(5)}
+              onClick={() => {
+                setPage(5);
+                globalFileRef.current?.click();
+              }}
             >
               <Upload size={13} />
               Import data
+              <input
+                ref={globalFileRef}
+                type="file"
+                accept=".csv,.xlsx,.xls"
+                className="hidden"
+                onClick={(event) => event.stopPropagation()}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void handleFile(file);
+                  event.target.value = "";
+                }}
+              />
             </button>
           </div>
           {page < 5 && all.length > 0 && (showFilters || active.length > 0) && (
