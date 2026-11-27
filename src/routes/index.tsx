@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LayoutDashboard, Layers, Clock, Database, Download, Upload, SlidersHorizontal, X } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import { useServerFn } from "@tanstack/react-start";
@@ -88,12 +88,20 @@ function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) {
     ].join("\n");
   }, [rows]);
   const key = filters + "|" + rows.length;
+  const reqId = useRef(0);
   const run = async () => {
+    if (!rows.length) return;
+    const id = ++reqId.current;
     setState((p) => ({ ...p, loading: true, error: null }));
     const r = await fn({ data: { filters, summary: payload } }).catch(() => ({ text: "", error: "Không tạo được tóm tắt. Vui lòng thử lại." }));
+    if (id !== reqId.current) return; // a newer filter selection superseded this reply
     setState({ loading: false, text: r.text, error: r.error, key });
   };
-  useEffect(() => { if (rows.length) { const id = setTimeout(run, 600); return () => clearTimeout(id); } return undefined; }, [key]);
+  useEffect(() => {
+    if (!rows.length) { reqId.current++; setState({ loading: false, text: "", error: null, key }); return undefined; }
+    const t = setTimeout(run, 600);
+    return () => clearTimeout(t);
+  }, [key]);
   const lines = state.text.split("\n").map((l) => l.trim()).filter(Boolean);
   const stale = state.key !== key;
   return (
@@ -101,10 +109,11 @@ function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) {
       <div className="mb-1 flex items-center gap-2">
         <Sparkles size={16} className="text-accent" />
         <h3 className="mr-auto font-display text-lg">Tóm tắt xu hướng (AI)</h3>
-        <button onClick={run} disabled={state.loading} className="field inline-flex items-center gap-1 text-xs disabled:opacity-50"><RefreshCw size={12} className={state.loading ? "animate-spin" : ""} />Làm mới</button>
+        <button onClick={run} disabled={state.loading || !rows.length} className="field inline-flex items-center gap-1 text-xs disabled:opacity-50"><RefreshCw size={12} className={state.loading ? "animate-spin" : ""} />Làm mới</button>
       </div>
       <p className="eyebrow mb-4">{filters || "Toàn bộ dữ liệu"} · {rows.length} khiếu nại</p>
-      {state.error ? <p className="text-sm text-destructive">{state.error}</p>
+      {!rows.length ? <p className="text-sm text-muted-foreground">Không có khiếu nại nào khớp với bộ lọc đang chọn. Hãy nới bớt bộ lọc để xem tóm tắt.</p>
+        : state.error ? <p className="text-sm text-destructive">{state.error}</p>
         : state.loading || (stale && !state.text) ? <div className="space-y-2">{[90, 75, 85, 60].map((w) => <div key={w} className="h-3 animate-pulse rounded bg-muted" style={{ width: `${w}%` }} />)}</div>
         : <div className={`space-y-2 text-sm leading-relaxed ${stale ? "opacity-50" : ""}`}>{lines.map((l, i) => l.startsWith("-") || l.startsWith("•")
             ? <div key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span>{l.replace(/^[-•]\s*/, "").replace(/\*\*/g, "")}</span></div>
