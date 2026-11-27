@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { LayoutDashboard, Layers, Clock, Database, Download, Upload, SlidersHorizontal, X } from "lucide-react";
 import { ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import { useServerFn } from "@tanstack/react-start";
+import { Sparkles, RefreshCw } from "lucide-react";
+import { summarizeTrend } from "@/lib/trend.functions";
 import { load, parseRows, grp, stat, insights, corr, download, type R, type Row } from "@/lib/analytics";
 
 export const Route = createFileRoute("/")({
@@ -65,6 +68,48 @@ function Table({ title, rows }: { title: string; rows: ReturnType<typeof grp> })
         </table>
       </div>
     </Card>
+  );
+}
+
+function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) {
+  const fn = useServerFn(summarizeTrend);
+  const [state, setState] = useState<{ loading: boolean; text: string; error: string | null; key: string }>({ loading: false, text: "", error: null, key: "" });
+  const payload = useMemo(() => {
+    const t = (g: ReturnType<typeof grp>) => g.map((x) => `${x.k}: n=${x.n}, sat=${f1(x.sat)}%, score=${f1(x.score)}, rt=${f1(x.rt)}d`).join("; ");
+    const s = stat(rows);
+    return [
+      `Tổng: ${s.n} khiếu nại, hài lòng ${f1(s.sat)}%, điểm TB ${f1(s.score)}, phản hồi TB ${f1(s.rt)} ngày, tương quan thời gian-điểm ${f1(corr(rows))}`,
+      `Theo tháng: ${t(grp(rows, (r) => r.m).sort((a, b) => (a.k < b.k ? -1 : 1)))}`,
+      `Theo loại: ${t(grp(rows, (r) => r.type))}`,
+      `Theo trạng thái: ${t(grp(rows, (r) => r.status))}`,
+      `Theo kênh: ${t(grp(rows, (r) => r.ch))}`,
+      `Theo vùng: ${t(grp(rows, (r) => r.reg))}`,
+      `Theo hiệu suất phản hồi: ${t(grp(rows, (r) => r.eff))}`,
+    ].join("\n");
+  }, [rows]);
+  const key = filters + "|" + rows.length;
+  const run = async () => {
+    setState((p) => ({ ...p, loading: true, error: null }));
+    const r = await fn({ data: { filters, summary: payload } }).catch(() => ({ text: "", error: "Không tạo được tóm tắt. Vui lòng thử lại." }));
+    setState({ loading: false, text: r.text, error: r.error, key });
+  };
+  useEffect(() => { if (rows.length) { const id = setTimeout(run, 600); return () => clearTimeout(id); } return undefined; }, [key]);
+  const lines = state.text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const stale = state.key !== key;
+  return (
+    <section className="panel fade-up flex flex-col p-5">
+      <div className="mb-1 flex items-center gap-2">
+        <Sparkles size={16} className="text-accent" />
+        <h3 className="mr-auto font-display text-lg">Tóm tắt xu hướng (AI)</h3>
+        <button onClick={run} disabled={state.loading} className="field inline-flex items-center gap-1 text-xs disabled:opacity-50"><RefreshCw size={12} className={state.loading ? "animate-spin" : ""} />Làm mới</button>
+      </div>
+      <p className="eyebrow mb-4">{filters || "Toàn bộ dữ liệu"} · {rows.length} khiếu nại</p>
+      {state.error ? <p className="text-sm text-destructive">{state.error}</p>
+        : state.loading || (stale && !state.text) ? <div className="space-y-2">{[90, 75, 85, 60].map((w) => <div key={w} className="h-3 animate-pulse rounded bg-muted" style={{ width: `${w}%` }} />)}</div>
+        : <div className={`space-y-2 text-sm leading-relaxed ${stale ? "opacity-50" : ""}`}>{lines.map((l, i) => l.startsWith("-") || l.startsWith("•")
+            ? <div key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span>{l.replace(/^[-•]\s*/, "").replace(/\*\*/g, "")}</span></div>
+            : <p key={i} className="font-medium">{l.replace(/\*\*/g, "")}</p>)}</div>}
+    </section>
   );
 }
 
@@ -143,14 +188,17 @@ function App() {
           <Card t="Complaints by Type"><H><BarChart data={grp(rows, (r) => r.type)} layout="vertical"><XAxis type="number" {...ax} /><YAxis type="category" dataKey="k" width={110} {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-3)" radius={[0, 4, 4, 0]} /></BarChart></H></Card>
           <Card t="Complaints by Status"><H><BarChart data={grp(rows, (r) => r.status)}>{grid}<XAxis dataKey="k" {...ax} /><YAxis {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-4)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
         </div>
+        <div className="grid gap-3 lg:grid-cols-2">
         <Card t="Key findings" className="bg-secondary">
           <p className="eyebrow -mt-3 mb-4">computed from the data</p>
-          <ol className="grid gap-3 md:grid-cols-2">
+          <ol className="grid gap-3 ">
             {insights(rows).map((s, i) => (
               <li key={i} className="flex gap-3 text-sm"><span className="font-mono text-xs text-accent-foreground"><span className="rounded bg-accent px-1.5 py-0.5">{String(i + 1).padStart(2, "0")}</span></span><span>{s}</span></li>
             ))}
           </ol>
         </Card>
+          <TrendSummary rows={rows} filters={active.map(([k, v]) => `${FIELDS.find((f) => f[0] === k)?.[1]}: ${v}`).join(", ")} />
+        </div>
       </div>
     );
     if (page === 1) return (

@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Dashboard logic lives in src/lib/analytics.ts (ported unchanged from the original app); UI in src/routes/index.tsx. Keep recharts on v2 because the shadcn chart component breaks on v3.
+- AI trend summary runs in a server function (src/lib/trend.functions.ts) via @lovable.dev/ai-gateway; the client sends only aggregated stats, never raw rows, to keep payloads small.
