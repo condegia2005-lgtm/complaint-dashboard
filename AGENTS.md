@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,7 +28,8 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
-- Dashboard logic lives in src/lib/analytics.ts (ported unchanged from the original app); UI in src/routes/index.tsx. Keep recharts on v2 because the shadcn chart component breaks on v3.
+- Core analytics live in src/lib/analytics.ts; flexible source profiling, automatic/manual column mapping, and partial-schema parsing live in src/lib/data-intake.ts. UI modules are in src/routes/index.tsx and src/components/dashboard/. Keep recharts on v2 because the shadcn chart component breaks on v3.
 - AI trend summary runs in a server function (src/lib/trend.functions.ts) via @lovable.dev/ai-gateway; the client sends only aggregated stats, never raw rows, to keep payloads small.

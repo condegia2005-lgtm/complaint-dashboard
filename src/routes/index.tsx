@@ -1,19 +1,81 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { LayoutDashboard, Layers, Clock, Database, Download, Upload, SlidersHorizontal, X } from "lucide-react";
-import { ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
-import { useServerFn } from "@tanstack/react-start";
-import { Sparkles, RefreshCw } from "lucide-react";
-import { summarizeTrend } from "@/lib/trend.functions";
-import { load, parseRows, grp, stat, insights, corr, download, type R, type Row } from "@/lib/analytics";
+import { useEffect, useMemo, useState } from "react";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
+  BrainCircuit,
+  CheckCircle2,
+  ChevronRight,
+  CircleGauge,
+  Clock3,
+  Database,
+  Download,
+  Gauge,
+  HeartHandshake,
+  Layers3,
+  LayoutDashboard,
+  ListChecks,
+  MessageSquareWarning,
+  Radio,
+  ShieldAlert,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Timer,
+  TrendingUp,
+  Upload,
+  UsersRound,
+  X,
+  Zap,
+} from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { corr, download, grp, insights, load, stat, type R, type Row } from "@/lib/analytics";
+import {
+  emptyMapping,
+  parseFlexibleRows,
+  profileRows,
+  suggestMapping,
+  type FieldKey,
+  type Mapping,
+  type PendingImport,
+} from "@/lib/data-intake";
+import { churnRisk, priorityActions, riskCounts } from "@/lib/retention";
+import { f1 } from "@/lib/summary";
+import { Badge, Card, DataNeeded, GroupTable, H, Kpi } from "@/components/dashboard/ui";
+import { TrendSummary } from "@/components/dashboard/TrendSummary";
+import { AIRecommendations } from "@/components/dashboard/AIRecommendations";
+import { DataManager } from "@/components/dashboard/DataManager";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Complaint Intelligence — Dashboard" },
-      { name: "description", content: "Analyse customer complaints, satisfaction and response times by region, channel and agent." },
-      { property: "og:title", content: "Complaint Intelligence — Dashboard" },
-      { property: "og:description", content: "Analyse customer complaints, satisfaction and response times." },
+      { title: "Sentinel CX — Complaint & Retention Analytics" },
+      {
+        name: "description",
+        content:
+          "Futuristic customer complaint intelligence, response performance and retention analytics powered by your real data.",
+      },
+      { property: "og:title", content: "Sentinel CX — Complaint & Retention Analytics" },
+      {
+        property: "og:description",
+        content:
+          "Explore complaint drivers, customer risk signals and data-grounded AI retention recommendations.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,277 +83,1211 @@ export const Route = createFileRoute("/")({
   component: App,
 });
 
-const NAV = [["Overview", LayoutDashboard], ["Breakdown", Layers], ["Response & Satisfaction", Clock], ["Data", Database]] as const;
-const FIELDS = [["reg", "Region"], ["ch", "Channel"], ["type", "Complaint type"], ["prod", "Product category"], ["status", "Status"], ["q", "Quarter"], ["agent", "Agent"]] as const;
-const ax = { stroke: "var(--muted-foreground)", fontSize: 11, tickLine: false, axisLine: false };
-const tip = { contentStyle: { background: "var(--card)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12 }, cursor: { fill: "var(--muted)" } };
-const grid = <CartesianGrid stroke="var(--border)" strokeDasharray="3 4" vertical={false} />;
-const f1 = (v: number) => (isNaN(v) ? "N/A" : v.toFixed(1));
+const NAV = [
+  { label: "Overview", icon: LayoutDashboard, caption: "Enterprise command center" },
+  {
+    label: "Complaint Intelligence",
+    icon: BrainCircuit,
+    caption: "Drivers, channels and unresolved patterns",
+  },
+  {
+    label: "Customer Insights",
+    icon: UsersRound,
+    caption: "Satisfaction and potential churn signals",
+  },
+  { label: "Response Performance", icon: Gauge, caption: "Speed, efficiency and outcomes" },
+  { label: "AI Recommendations", icon: Sparkles, caption: "Evidence-grounded retention actions" },
+  { label: "Data Management", icon: Database, caption: "Import, map and validate source data" },
+] as const;
 
-function Card({ t, children, className = "" }: { t?: string; children: ReactNode; className?: string }) {
+const FILTERS = [
+  ["reg", "Region"],
+  ["ch", "Channel"],
+  ["type", "Complaint type"],
+  ["prod", "Product category"],
+  ["status", "Status"],
+  ["q", "Quarter"],
+  ["agent", "Agent"],
+] as const;
+type FilterKey = (typeof FILTERS)[number][0];
+
+const axis = { stroke: "var(--muted-foreground)", fontSize: 10, tickLine: false, axisLine: false };
+const tooltip = {
+  contentStyle: {
+    background: "var(--popover)",
+    border: "1px solid var(--border)",
+    borderRadius: 10,
+    fontSize: 12,
+    color: "var(--foreground)",
+  },
+  labelStyle: { color: "var(--foreground)" },
+  itemStyle: { color: "var(--muted-foreground)" },
+  cursor: { fill: "var(--muted)" },
+};
+const grid = <CartesianGrid stroke="var(--border)" strokeDasharray="3 5" vertical={false} />;
+const unresolvedRows = (rows: R[]) =>
+  rows.filter((row) => row.status && !["resolved", "closed"].includes(row.status.toLowerCase()));
+const statusTone = (status: string) => {
+  const normalized = status.toLowerCase();
+  if (normalized === "resolved" || normalized === "closed") return "text-success";
+  if (normalized === "escalated") return "text-destructive";
+  if (normalized === "pending") return "text-warning";
+  return "text-primary";
+};
+
+function LoadingScreen() {
   return (
-    <section className={`panel fade-up p-5 ${className}`}>
-      {t && <h3 className="mb-4 font-display text-lg text-foreground">{t}</h3>}
-      {children}
-    </section>
-  );
-}
-function Kpi({ l, v, s, tone = "default" }: { l: string; v: ReactNode; s: string; tone?: "default" | "accent" }) {
-  return (
-    <div className={`panel fade-up relative overflow-hidden p-4 ${tone === "accent" ? "bg-primary text-primary-foreground" : ""}`}>
-      <div className={`eyebrow ${tone === "accent" ? "text-primary-foreground/70" : ""}`}>{l}</div>
-      <div className="mt-2 font-display text-3xl tabular-nums">{v}</div>
-      <div className={`mt-1 text-[11px] ${tone === "accent" ? "text-primary-foreground/60" : "text-muted-foreground"}`}>{s}</div>
+    <div className="space-y-4" aria-label="Loading complaint analytics">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((item) => (
+          <div key={item} className="panel h-36 animate-pulse bg-muted/35" />
+        ))}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="panel h-80 animate-pulse bg-muted/30" />
+        <div className="panel h-80 animate-pulse bg-muted/30" />
+      </div>
     </div>
-  );
-}
-const H = ({ children, h = 260 }: { children: ReactNode; h?: number }) => (
-  <div style={{ height: h }}><ResponsiveContainer>{children as any}</ResponsiveContainer></div>
-);
-function Table({ title, rows }: { title: string; rows: ReturnType<typeof grp> }) {
-  return (
-    <Card t={title}>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="eyebrow text-left"><tr><th className="pb-2 font-normal">Group</th><th className="font-normal">Complaints</th><th className="w-1/3 font-normal">Satisfied %</th><th className="font-normal">Avg score</th><th className="font-normal">Avg resp. (d)</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.k} className="border-t border-border">
-                <td className="py-2 font-medium">{r.k}</td>
-                <td className="font-mono text-xs">{r.n}</td>
-                <td><div className="flex items-center gap-2"><div className="h-1.5 flex-1 rounded-full bg-muted"><div className="h-1.5 rounded-full bg-accent" style={{ width: `${isNaN(r.sat) ? 0 : r.sat}%` }} /></div><span className="w-10 font-mono text-xs">{f1(r.sat)}</span></div></td>
-                <td className="font-mono text-xs">{f1(r.score)}</td>
-                <td className="font-mono text-xs">{f1(r.rt)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Card>
-  );
-}
-
-function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) {
-  const fn = useServerFn(summarizeTrend);
-  const [state, setState] = useState<{ loading: boolean; text: string; error: string | null; key: string }>({ loading: false, text: "", error: null, key: "" });
-  const payload = useMemo(() => {
-    const t = (g: ReturnType<typeof grp>) => g.map((x) => `${x.k}: n=${x.n}, sat=${f1(x.sat)}%, score=${f1(x.score)}, rt=${f1(x.rt)}d`).join("; ");
-    const s = stat(rows);
-    return [
-      `Tổng: ${s.n} khiếu nại, hài lòng ${f1(s.sat)}%, điểm TB ${f1(s.score)}, phản hồi TB ${f1(s.rt)} ngày, tương quan thời gian-điểm ${f1(corr(rows))}`,
-      `Theo tháng: ${t(grp(rows, (r) => r.m).sort((a, b) => (a.k < b.k ? -1 : 1)))}`,
-      `Theo loại: ${t(grp(rows, (r) => r.type))}`,
-      `Theo trạng thái: ${t(grp(rows, (r) => r.status))}`,
-      `Theo kênh: ${t(grp(rows, (r) => r.ch))}`,
-      `Theo vùng: ${t(grp(rows, (r) => r.reg))}`,
-      `Theo hiệu suất phản hồi: ${t(grp(rows, (r) => r.eff))}`,
-    ].join("\n");
-  }, [rows]);
-  const key = filters + "|" + rows.length;
-  const reqId = useRef(0);
-  const run = async () => {
-    if (!rows.length) return;
-    const id = ++reqId.current;
-    setState((p) => ({ ...p, loading: true, error: null }));
-    const r = await fn({ data: { filters, summary: payload } }).catch(() => ({ text: "", error: "Không tạo được tóm tắt. Vui lòng thử lại." }));
-    if (id !== reqId.current) return; // a newer filter selection superseded this reply
-    setState({ loading: false, text: r.text, error: r.error, key });
-  };
-  useEffect(() => {
-    if (!rows.length) { reqId.current++; setState({ loading: false, text: "", error: null, key }); return undefined; }
-    const t = setTimeout(run, 600);
-    return () => clearTimeout(t);
-  }, [key]);
-  const lines = state.text.split("\n").map((l) => l.trim()).filter(Boolean);
-  const stale = state.key !== key;
-  return (
-    <section className="panel fade-up flex flex-col p-5">
-      <div className="mb-1 flex items-center gap-2">
-        <Sparkles size={16} className="text-accent" />
-        <h3 className="mr-auto font-display text-lg">Tóm tắt xu hướng (AI)</h3>
-        <button onClick={run} disabled={state.loading || !rows.length} className="field inline-flex items-center gap-1 text-xs disabled:opacity-50"><RefreshCw size={12} className={state.loading ? "animate-spin" : ""} />Làm mới</button>
-      </div>
-      <p className="eyebrow mb-4">{filters || "Toàn bộ dữ liệu"} · {rows.length} khiếu nại</p>
-      {!rows.length ? <p className="text-sm text-muted-foreground">Không có khiếu nại nào khớp với bộ lọc đang chọn. Hãy nới bớt bộ lọc để xem tóm tắt.</p>
-        : state.error ? <p className="text-sm text-destructive">{state.error}</p>
-        : state.loading || (stale && !state.text) ? <div className="space-y-2">{[90, 75, 85, 60].map((w) => <div key={w} className="h-3 animate-pulse rounded bg-muted" style={{ width: `${w}%` }} />)}</div>
-        : <div className={`space-y-2 text-sm leading-relaxed ${stale ? "opacity-50" : ""}`}>{lines.map((l, i) => l.startsWith("-") || l.startsWith("•")
-            ? <div key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span>{l.replace(/^[-•]\s*/, "").replace(/\*\*/g, "")}</span></div>
-            : <p key={i} className="font-medium">{l.replace(/\*\*/g, "")}</p>)}</div>}
-    </section>
   );
 }
 
 function App() {
   const [page, setPage] = useState(0);
   const [raw, setRaw] = useState<Row[]>([]);
+  const [mapping, setMapping] = useState<Mapping>(emptyMapping());
+  const [sourceName, setSourceName] = useState("complaints.csv");
+  const [pending, setPending] = useState<PendingImport | null>(null);
   const [filt, setFilt] = useState<Record<string, string>>({});
   const [err, setErr] = useState("");
-  const [showF, setShowF] = useState(false);
-  useEffect(() => { load("/complaints.csv").then(setRaw).catch(() => setErr("Could not auto-load complaints.csv. Use Data → Upload.")); }, []);
-  const P = useMemo(() => parseRows(raw), [raw]);
-  const all: R[] = P.data;
-  const rows = useMemo(() => all.filter((r) => FIELDS.every(([k]) => !filt[k] || (r as any)[k] === filt[k])), [all, filt]);
-  const S = stat(rows);
-  const mo = useMemo(() => grp(rows, (r) => r.m).sort((a, b) => (a.k < b.k ? -1 : 1)), [rows]);
-  const opts = (k: string) => [...new Set(all.map((r) => (r as any)[k]))].sort();
-  const bk = ([["≤1 d", 0, 1], ["1–2 d", 1, 2], ["2–3 d", 2, 3], ["3–4 d", 3, 4], ["4–5 d", 4, 5], ["5–7 d", 5, 7], [">7 d", 7, 99]] as [string, number, number][]).map(([l, lo, hi]) => {
-    const g = rows.filter((r) => r.rt > lo - (lo === 0 ? 1 : 0) && r.rt <= hi);
-    return { k: `${l} (${g.length})`, score: g.length ? stat(g).score : 0 };
+  const [importError, setImportError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [processing, setProcessing] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    load("/complaints.csv")
+      .then((rows) => {
+        if (!mounted) return;
+        const profile = profileRows(rows);
+        setRaw(rows);
+        setMapping(suggestMapping(profile.columns.map((column) => column.name)));
+        setSourceName("complaints.csv · bundled 500-row dataset");
+      })
+      .catch(
+        () =>
+          mounted &&
+          setErr("Could not load the bundled complaints.csv. Import a file in Data Management."),
+      )
+      .finally(() => mounted && setLoading(false));
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const parsed = useMemo(() => parseFlexibleRows(raw, mapping), [raw, mapping]);
+  const currentProfile = useMemo(() => (raw.length ? profileRows(raw) : null), [raw]);
+  const all = parsed.data;
+  const has = (key: FieldKey) => parsed.available.includes(key);
+  const rows = useMemo(
+    () => all.filter((row) => FILTERS.every(([key]) => !filt[key] || row[key] === filt[key])),
+    [all, filt],
+  );
+  const stats = stat(rows);
+  const months = useMemo(
+    () =>
+      grp(
+        rows.filter((row) => row.m),
+        (row) => row.m,
+      ).sort((a, b) => (a.k < b.k ? -1 : 1)),
+    [rows],
+  );
+  const active = Object.entries(filt).filter(([, value]) => value);
+  const filterText = active
+    .map(([key, value]) => `${FILTERS.find(([field]) => field === key)?.[1] ?? key}: ${value}`)
+    .join(", ");
+  const risks = useMemo(() => churnRisk(rows), [rows]);
+  const riskDistribution = riskCounts(risks);
+  const highRisks = risks.filter((risk) => risk.level === "High");
+  const actions = useMemo(() => priorityActions(rows), [rows]);
+  const unresolved = unresolvedRows(rows);
+  const responseBuckets = (
+    [
+      ["≤1 d", 0, 1],
+      ["1–2 d", 1, 2],
+      ["2–3 d", 2, 3],
+      ["3–4 d", 3, 4],
+      ["4–5 d", 4, 5],
+      ["5–7 d", 5, 7],
+      [">7 d", 7, Number.POSITIVE_INFINITY],
+    ] as [string, number, number][]
+  ).map(([label, low, high]) => {
+    const group = rows.filter(
+      (row) =>
+        (Number.isFinite(row.rt) && row.rt > low && row.rt <= high) ||
+        (Number.isFinite(row.rt) && low === 0 && row.rt >= 0 && row.rt <= high),
+    );
+    return { k: label, n: group.length, score: stat(group).score };
   });
-  const cnt = (s: string) => rows.filter((r) => r.status === s).length;
-  const active = Object.entries(filt).filter(([, v]) => v);
+
+  const options = (key: FilterKey) =>
+    [...new Set(all.map((row) => row[key]).filter(Boolean))].sort();
+
+  const handleFile = async (file: File) => {
+    setProcessing(true);
+    setImportError("");
+    try {
+      const imported = await load(file);
+      const profile = profileRows(imported);
+      setPending({
+        name: file.name,
+        rows: imported,
+        profile,
+        mapping: suggestMapping(profile.columns.map((column) => column.name)),
+      });
+      setPage(5);
+    } catch (error) {
+      setImportError(
+        error instanceof Error
+          ? `Could not read ${file.name}: ${error.message}`
+          : `Could not read ${file.name}. Check that it is a valid CSV or Excel file.`,
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const confirmImport = () => {
+    if (!pending) return;
+    setRaw(pending.rows);
+    setMapping(pending.mapping);
+    setSourceName(pending.name);
+    setFilt({});
+    setPending(null);
+    setImportError("");
+    setErr("");
+    setPage(0);
+  };
+
+  const dataManager = (
+    <DataManager
+      sourceName={sourceName}
+      currentRows={raw}
+      currentProfile={currentProfile}
+      currentMapping={mapping}
+      quality={parsed.q}
+      pending={pending}
+      processing={processing || loading}
+      error={importError || err}
+      onFile={handleFile}
+      onPending={setPending}
+      onConfirm={confirmImport}
+      onCancel={() => setPending(null)}
+    />
+  );
 
   const body = () => {
-    if (P.missingCols.length) return <Card t="Missing columns">The file lacks: {P.missingCols.join(", ")}</Card>;
-    if (page === 3) return (
-      <div className="space-y-4">
-        <Card t="Data source">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground transition hover:opacity-90">
-            <Upload size={14} />Upload a different CSV/Excel with the same columns
-            <input type="file" accept=".csv,.xlsx,.xls" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setRaw(await load(f)); }} />
-          </label>
-          {P.q && (
-            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
-              {[["Rows in file", P.q.total], ["Used", P.q.used], ["Duplicates removed", P.q.dup], ["Invalid dates", P.q.badDate], ["Invalid numbers", P.q.badNum]].map(([l, v]) => (
-                <div key={l} className="rounded-lg bg-muted p-3"><div className="eyebrow">{l}</div><div className="mt-1 font-display text-2xl">{v}</div></div>
+    if (page === 5) return dataManager;
+    if (loading) return <LoadingScreen />;
+    if (!all.length) {
+      return (
+        <Card title="No usable records">
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="mr-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {err ||
+                "The active file has no valid rows or no analytical fields mapped. Your data has not been replaced silently."}
+            </p>
+            <button className="btn-primary" onClick={() => setPage(5)}>
+              <Upload size={14} />
+              Open Data Management
+            </button>
+          </div>
+        </Card>
+      );
+    }
+    if (!rows.length) {
+      return (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card title="No complaints match these filters">
+            <p className="text-sm text-muted-foreground">
+              Clear one or more filters to restore the analytics. The active dataset still contains{" "}
+              {all.length} records.
+            </p>
+            <button className="btn-secondary mt-4" onClick={() => setFilt({})}>
+              <X size={14} />
+              Clear filters
+            </button>
+          </Card>
+          <TrendSummary rows={rows} filters={filterText} />
+        </div>
+      );
+    }
+
+    if (page === 0) {
+      const statuses = has("status")
+        ? grp(
+            rows.filter((row) => row.status),
+            (row) => row.status,
+          ).slice(0, 4)
+        : [];
+      return (
+        <div className="space-y-4">
+          <section className="panel scan-line fade-up relative overflow-hidden p-5 md:p-6">
+            <div className="relative z-10 flex flex-wrap items-center gap-5">
+              <div className="mr-auto">
+                <div className="eyebrow flex items-center gap-2 text-primary">
+                  <Radio size={12} />
+                  LIVE CUSTOMER SIGNALS
+                </div>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl">
+                  Complaint command center
+                </h2>
+                <p className="mt-2 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+                  Monitor complaint volume, service quality and retention signals from one
+                  continuously filtered dataset.
+                </p>
+              </div>
+              <div className="flex gap-6 border-l border-border pl-5">
+                <div>
+                  <div className="eyebrow">Data health</div>
+                  <div className="mt-1 flex items-center gap-2 text-sm text-success">
+                    <CheckCircle2 size={15} />
+                    Validated
+                  </div>
+                </div>
+                <div>
+                  <div className="eyebrow">Scope</div>
+                  <div className="mt-1 font-mono text-sm">
+                    {rows.length} / {all.length}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <Kpi
+              label="Total complaints"
+              value={stats.n}
+              sub="Records after active filters"
+              icon={MessageSquareWarning}
+            />
+            <Kpi
+              label="Customer satisfied"
+              value={has("sat") ? `${f1(stats.sat)}%` : "N/A"}
+              sub={has("sat") ? "Known satisfaction responses" : "Map Customer satisfied"}
+              icon={HeartHandshake}
+              tone="success"
+            />
+            <Kpi
+              label="Avg satisfaction score"
+              value={has("score") ? f1(stats.score) : "N/A"}
+              sub={has("score") ? "Observed score scale" : "Map Satisfaction score"}
+              icon={Star}
+              tone="purple"
+            />
+            <Kpi
+              label="Avg response time"
+              value={has("rt") ? `${f1(stats.rt)} d` : "N/A"}
+              sub={has("rt") ? "Across valid response times" : "Map Response time"}
+              icon={Timer}
+              tone="warning"
+            />
+          </div>
+
+          {has("status") && (
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+              {statuses.map((status) => (
+                <div
+                  key={status.k}
+                  className="panel panel-hover flex items-center justify-between px-4 py-3"
+                >
+                  <div>
+                    <div className="eyebrow">{status.k}</div>
+                    <div className="mt-1 text-[11px] text-muted-foreground">
+                      {((status.n / rows.length) * 100).toFixed(1)}% of filtered cases
+                    </div>
+                  </div>
+                  <div
+                    className={`font-display text-2xl font-semibold tabular-nums ${statusTone(status.k)}`}
+                  >
+                    {status.n}
+                  </div>
+                </div>
               ))}
             </div>
           )}
-        </Card>
-        <Card t="Columns & missing values">
-          <div className="grid gap-x-8 md:grid-cols-2">
-            {P.cols.map((c: string) => (
-              <div key={c} className="flex justify-between border-t border-border py-2 text-sm"><span>{c}</span><span className={`font-mono text-xs ${P.q?.miss[c] ? "text-destructive" : "text-muted-foreground"}`}>{P.q?.miss[c]} missing</span></div>
-            ))}
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card
+              title="Complaint volume over time"
+              description="Monthly record count from the active filter scope"
+            >
+              {has("date") && months.length ? (
+                <H>
+                  <AreaChart data={months}>
+                    <defs>
+                      <linearGradient id="volumeFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Area
+                      type="monotone"
+                      dataKey="n"
+                      stroke="var(--chart-1)"
+                      strokeWidth={2.5}
+                      fill="url(#volumeFill)"
+                    />
+                  </AreaChart>
+                </H>
+              ) : (
+                <DataNeeded fields="a valid Complaint date" />
+              )}
+            </Card>
+            <Card title="Satisfaction trend" description="Percentage marked satisfied by month">
+              {has("date") && has("sat") && months.length ? (
+                <H>
+                  <LineChart data={months}>
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis domain={[0, 100]} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Line
+                      type="monotone"
+                      dataKey="sat"
+                      stroke="var(--chart-2)"
+                      strokeWidth={2.5}
+                      dot={{ r: 3, fill: "var(--chart-2)" }}
+                    />
+                  </LineChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Complaint date and Customer satisfied" />
+              )}
+            </Card>
+            <Card title="Complaint drivers" description="Highest-volume complaint categories">
+              {has("type") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.type),
+                      (row) => row.type,
+                    ).slice(0, 8)}
+                    layout="vertical"
+                  >
+                    <XAxis type="number" {...axis} />
+                    <YAxis type="category" dataKey="k" width={105} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-1)" radius={[0, 5, 5, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Complaint type" />
+              )}
+            </Card>
+            <Card title="Resolution landscape" description="Complaint counts by current status">
+              {has("status") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.status),
+                      (row) => row.status,
+                    )}
+                  >
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-2)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Status" />
+              )}
+            </Card>
           </div>
-        </Card>
-        <Card t="Preview (first 10 rows)">
-          <div className="overflow-auto text-xs">
-            <table className="w-full"><thead className="eyebrow"><tr>{P.cols.map((c: string) => <th key={c} className="whitespace-nowrap p-2 text-left font-normal">{c}</th>)}</tr></thead>
-              <tbody>{raw.slice(0, 10).map((r, i) => <tr key={i} className="border-t border-border">{P.cols.map((c: string) => <td key={c} className="whitespace-nowrap p-2 font-mono">{String(r[c] ?? "")}</td>)}</tr>)}</tbody></table>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card title="Key findings" description="Computed directly from the filtered records">
+              <ol className="grid gap-3">
+                {insights(rows).map((finding, index) => (
+                  <li key={index} className="flex gap-3 text-sm leading-relaxed">
+                    <span className="mt-0.5 rounded-md border border-primary/20 bg-primary/10 px-1.5 py-0.5 font-mono text-[10px] text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{finding}</span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+            <TrendSummary rows={rows} filters={filterText} />
           </div>
-        </Card>
-      </div>
-    );
-    if (!all.length) return <Card>{err || "Loading data…"}</Card>;
-    if (page === 0) return (
-      <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Kpi tone="accent" l="Total Complaints" v={S.n} s="rows after filters" />
-          <Kpi l="Customer Satisfied" v={f1(S.sat) + "%"} s="Customer_Satisfied = Yes ÷ complaints" />
-          <Kpi l="Avg Satisfaction Score" v={f1(S.score)} s="scale 1–5" />
-          <Kpi l="Avg Response Time" v={f1(S.rt) + " d"} s="Response_Time_Days" />
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {(["Resolved", "Closed", "Pending", "Escalated"] as const).map((s) => (
-            <div key={s} className="panel fade-up flex items-center justify-between px-4 py-3">
-              <div><div className="eyebrow">{s}</div><div className="text-[11px] text-muted-foreground">Status = {s}</div></div>
-              <div className="font-display text-2xl tabular-nums">{cnt(s)}</div>
+      );
+    }
+
+    if (page === 1) {
+      const types = grp(
+        rows.filter((row) => row.type),
+        (row) => row.type,
+      );
+      const channels = grp(
+        rows.filter((row) => row.ch),
+        (row) => row.ch,
+      );
+      const products = grp(
+        rows.filter((row) => row.prod),
+        (row) => row.prod,
+      );
+      return (
+        <div className="space-y-4">
+          <div className="grid gap-3 md:grid-cols-3">
+            <Kpi
+              label="Leading complaint driver"
+              value={types[0]?.k ?? "N/A"}
+              sub={types[0] ? `${types[0].n} complaints in filtered scope` : "Map Complaint type"}
+              icon={BrainCircuit}
+            />
+            <Kpi
+              label="Highest-volume channel"
+              value={channels[0]?.k ?? "N/A"}
+              sub={channels[0] ? `${channels[0].n} complaints received` : "Map Channel"}
+              icon={Radio}
+              tone="purple"
+            />
+            <Kpi
+              label="Most complained product"
+              value={products[0]?.k ?? "N/A"}
+              sub={
+                products[0]
+                  ? `${products[0].n} complaints · volume, not sales rate`
+                  : "Map Product category"
+              }
+              icon={Layers3}
+              tone="warning"
+            />
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card
+              title="Channel complaint volume"
+              description="Where complaints enter the service operation"
+            >
+              {has("ch") ? (
+                <H>
+                  <BarChart data={channels}>
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-1)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Channel" />
+              )}
+            </Card>
+            <Card
+              title="Product complaint volume"
+              description="Counts only; a true complaint rate requires sales or customer denominators"
+            >
+              {has("prod") ? (
+                <H>
+                  <BarChart data={products.slice(0, 8)} layout="vertical">
+                    <XAxis type="number" {...axis} />
+                    <YAxis type="category" dataKey="k" width={105} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-2)" radius={[0, 5, 5, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Product category" />
+              )}
+            </Card>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {has("type") ? (
+              <GroupTable title="By complaint type" rows={types} />
+            ) : (
+              <Card title="By complaint type">
+                <DataNeeded fields="Complaint type" />
+              </Card>
+            )}
+            {has("ch") ? (
+              <GroupTable title="By channel" rows={channels} />
+            ) : (
+              <Card title="By channel">
+                <DataNeeded fields="Channel" />
+              </Card>
+            )}
+            {has("reg") ? (
+              <GroupTable
+                title="By region"
+                rows={grp(
+                  rows.filter((row) => row.reg),
+                  (row) => row.reg,
+                )}
+              />
+            ) : (
+              <Card title="By region">
+                <DataNeeded fields="Region" />
+              </Card>
+            )}
+            {has("prod") ? (
+              <GroupTable title="By product category" rows={products} />
+            ) : (
+              <Card title="By product category">
+                <DataNeeded fields="Product category" />
+              </Card>
+            )}
+            {has("agent") ? (
+              <GroupTable
+                title="By agent"
+                rows={grp(
+                  rows.filter((row) => row.agent),
+                  (row) => row.agent,
+                )}
+              />
+            ) : (
+              <Card title="By agent">
+                <DataNeeded fields="Assigned agent" />
+              </Card>
+            )}
+            {has("q") || has("date") ? (
+              <GroupTable
+                title="By quarter"
+                rows={grp(
+                  rows.filter((row) => row.q),
+                  (row) => row.q,
+                ).sort((a, b) => (a.k < b.k ? -1 : 1))}
+              />
+            ) : (
+              <Card title="By quarter">
+                <DataNeeded fields="Quarter or Complaint date" />
+              </Card>
+            )}
+          </div>
+          {has("status") && has("type") ? (
+            <GroupTable
+              title="Unresolved complaint patterns"
+              rows={grp(
+                unresolved.filter((row) => row.type),
+                (row) => row.type,
+              )}
+              description={`${unresolved.length} unresolved complaints in the filtered scope · statuses other than Resolved and Closed`}
+            />
+          ) : (
+            <Card title="Unresolved complaint patterns">
+              <DataNeeded fields="Status and Complaint type" />
+            </Card>
+          )}
+        </div>
+      );
+    }
+
+    if (page === 2) {
+      const scoreDistribution = [1, 2, 3, 4, 5].map((score) => ({
+        k: String(score),
+        n: rows.filter((row) => row.score === score).length,
+      }));
+      return (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <Kpi
+              label="High-risk signals"
+              value={highRisks.length}
+              sub="Complaints with 2+ negative signals"
+              icon={ShieldAlert}
+              tone="warning"
+            />
+            <Kpi
+              label="High-risk share"
+              value={`${f1((highRisks.length / rows.length) * 100)}%`}
+              sub="Potential risk, not observed churn"
+              icon={TrendingUp}
+            />
+            <Kpi
+              label="Marked unsatisfied"
+              value={rows.filter((row) => row.sat === false).length}
+              sub="Explicit negative responses only"
+              icon={HeartHandshake}
+              tone="purple"
+            />
+            <Kpi
+              label="Unresolved complaints"
+              value={unresolved.length}
+              sub="Status other than Resolved / Closed"
+              icon={AlertTriangle}
+              tone="warning"
+            />
+          </div>
+          <Card
+            title="Potential churn risk indicators"
+            description="A transparent rules-based view: high risk means at least two of unsatisfied, score ≤ 2, unresolved status, or slower-than-average response."
+          >
+            <div className="grid gap-4 lg:grid-cols-2">
+              <H h={230}>
+                <PieChart>
+                  <Pie
+                    data={riskDistribution}
+                    dataKey="n"
+                    nameKey="k"
+                    innerRadius={62}
+                    outerRadius={88}
+                    paddingAngle={4}
+                    stroke="var(--card)"
+                  >
+                    {riskDistribution.map((entry, index) => (
+                      <Cell
+                        key={entry.k}
+                        fill={
+                          index === 0
+                            ? "var(--chart-5)"
+                            : index === 1
+                              ? "var(--chart-4)"
+                              : "var(--chart-3)"
+                        }
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip {...tooltip} />
+                </PieChart>
+              </H>
+              <div className="flex flex-col justify-center gap-3">
+                {riskDistribution.map((entry, index) => (
+                  <div
+                    key={entry.k}
+                    className="flex items-center rounded-lg border border-border/60 bg-background/30 p-3"
+                  >
+                    <span
+                      className={`mr-3 h-2 w-2 rounded-full ${index === 0 ? "bg-destructive" : index === 1 ? "bg-warning" : "bg-success"}`}
+                    />
+                    <span className="mr-auto text-sm">{entry.k}</span>
+                    <span className="font-display text-xl font-semibold">{entry.n}</span>
+                    <span className="ml-3 w-12 text-right font-mono text-xs text-muted-foreground">
+                      {f1((entry.n / rows.length) * 100)}%
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+          </Card>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card title="Satisfaction score distribution" description="Observed scores from 1 to 5">
+              {has("score") ? (
+                <H>
+                  <BarChart data={scoreDistribution}>
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-2)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Satisfaction score" />
+              )}
+            </Card>
+            <Card
+              title="Satisfaction by channel"
+              description="Known satisfied responses within each channel"
+            >
+              {has("ch") && has("sat") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.ch),
+                      (row) => row.ch,
+                    )}
+                  >
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis domain={[0, 100]} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="sat" fill="var(--chart-3)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Channel and Customer satisfied" />
+              )}
+            </Card>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {has("prod") ? (
+              <GroupTable
+                title="Product experience"
+                rows={grp(
+                  rows.filter((row) => row.prod),
+                  (row) => row.prod,
+                )}
+                description="Complaint volume and satisfaction by product"
+              />
+            ) : (
+              <Card title="Product experience">
+                <DataNeeded fields="Product category" />
+              </Card>
+            )}
+            {has("reg") ? (
+              <GroupTable
+                title="Regional experience"
+                rows={grp(
+                  rows.filter((row) => row.reg),
+                  (row) => row.reg,
+                )}
+                description="Complaint volume and satisfaction by region"
+              />
+            ) : (
+              <Card title="Regional experience">
+                <DataNeeded fields="Region" />
+              </Card>
+            )}
+          </div>
+          <Card
+            title="High-risk complaint queue"
+            description="Up to eight records with the most negative service signals; these are follow-up candidates, not confirmed churned customers"
+          >
+            <div className="scrollbar-thin overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="eyebrow text-left">
+                  <tr>
+                    <th className="pb-3 font-normal">Complaint</th>
+                    <th className="pb-3 font-normal">Type</th>
+                    <th className="pb-3 font-normal">Product</th>
+                    <th className="pb-3 font-normal">Response</th>
+                    <th className="pb-3 font-normal">Score</th>
+                    <th className="pb-3 font-normal">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {highRisks
+                    .sort((a, b) => b.signals.length - a.signals.length)
+                    .slice(0, 8)
+                    .map((risk) => (
+                      <tr key={risk.row.id} className="border-t border-border/60">
+                        <td className="py-3 pr-4 font-mono text-xs text-primary">{risk.row.id}</td>
+                        <td className="py-3 pr-4">{risk.row.type || "—"}</td>
+                        <td className="py-3 pr-4">{risk.row.prod || "—"}</td>
+                        <td className="py-3 pr-4 font-mono text-xs">{f1(risk.row.rt)} d</td>
+                        <td className="py-3 pr-4 font-mono text-xs">{f1(risk.row.score)}</td>
+                        <td className="min-w-72 py-3 text-xs text-muted-foreground">
+                          {risk.signals.join(" · ")}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+            {!highRisks.length && (
+              <p className="text-sm text-muted-foreground">
+                No complaints currently have two or more negative signals.
+              </p>
+            )}
+          </Card>
         </div>
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Card t="Complaints per Month"><H><BarChart data={mo}>{grid}<XAxis dataKey="k" {...ax} /><YAxis {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-1)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
-          <Card t="Satisfied % per Month"><H><LineChart data={mo}>{grid}<XAxis dataKey="k" {...ax} /><YAxis domain={[0, 100]} {...ax} /><Tooltip {...tip} /><Line dataKey="sat" stroke="var(--chart-2)" strokeWidth={2.5} dot={{ r: 3, fill: "var(--chart-2)" }} /></LineChart></H></Card>
-          <Card t="Complaints by Type"><H><BarChart data={grp(rows, (r) => r.type)} layout="vertical"><XAxis type="number" {...ax} /><YAxis type="category" dataKey="k" width={110} {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-3)" radius={[0, 4, 4, 0]} /></BarChart></H></Card>
-          <Card t="Complaints by Status"><H><BarChart data={grp(rows, (r) => r.status)}>{grid}<XAxis dataKey="k" {...ax} /><YAxis {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-4)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
+      );
+    }
+
+    if (page === 3) {
+      const escalated = rows.filter((row) => row.status.toLowerCase() === "escalated");
+      const lowEfficiency = rows.filter((row) => row.eff.toLowerCase() === "low");
+      return (
+        <div className="space-y-4">
+          <div className="grid gap-3 md:grid-cols-3">
+            <Kpi
+              label="Response time vs score"
+              value={f1(corr(rows))}
+              sub="Pearson r · negative means slower, lower"
+              icon={CircleGauge}
+            />
+            <Kpi
+              label="Low-efficiency share"
+              value={`${f1((lowEfficiency.length / rows.length) * 100)}%`}
+              sub="Mapped efficiency value = Low"
+              icon={Zap}
+              tone="warning"
+            />
+            <Kpi
+              label="Escalated satisfied"
+              value={`${f1(stat(escalated).sat)}%`}
+              sub={`${escalated.length} escalated complaints`}
+              icon={CheckCircle2}
+              tone="success"
+            />
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Card title="Satisfaction by response efficiency">
+              {has("eff") && has("sat") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.eff),
+                      (row) => row.eff,
+                    )}
+                  >
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis domain={[0, 100]} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="sat" fill="var(--chart-1)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Response efficiency and Customer satisfied" />
+              )}
+            </Card>
+            <Card title="Satisfaction by status">
+              {has("status") && has("sat") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.status),
+                      (row) => row.status,
+                    )}
+                  >
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis domain={[0, 100]} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="sat" fill="var(--chart-3)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Status and Customer satisfied" />
+              )}
+            </Card>
+            <Card
+              title="Score by response-time bucket"
+              description="Average satisfaction score by observed response days"
+            >
+              {has("rt") && has("score") ? (
+                <H>
+                  <BarChart data={responseBuckets}>
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis domain={[0, 5]} {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar
+                      dataKey="score"
+                      fill="var(--chart-2)"
+                      radius={[5, 5, 0, 0]}
+                      label={{
+                        position: "top",
+                        fill: "var(--muted-foreground)",
+                        fontSize: 10,
+                        formatter: (value: unknown) => Number(value).toFixed(1),
+                      }}
+                    />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Response time and Satisfaction score" />
+              )}
+            </Card>
+            <Card title="Response efficiency mix">
+              {has("eff") ? (
+                <H>
+                  <BarChart
+                    data={grp(
+                      rows.filter((row) => row.eff),
+                      (row) => row.eff,
+                    )}
+                  >
+                    {grid}
+                    <XAxis dataKey="k" {...axis} />
+                    <YAxis {...axis} />
+                    <Tooltip {...tooltip} />
+                    <Bar dataKey="n" fill="var(--chart-4)" radius={[5, 5, 0, 0]} />
+                  </BarChart>
+                </H>
+              ) : (
+                <DataNeeded fields="Response efficiency" />
+              )}
+            </Card>
+          </div>
+          {has("agent") ? (
+            <GroupTable
+              title="Agent response performance"
+              rows={grp(
+                rows.filter((row) => row.agent),
+                (row) => row.agent,
+              )}
+              description="Volume, satisfaction, score and average response days by assignee"
+            />
+          ) : (
+            <Card title="Agent response performance">
+              <DataNeeded fields="Assigned agent" />
+            </Card>
+          )}
         </div>
-        <div className="grid gap-3 lg:grid-cols-2">
-        <Card t="Key findings" className="bg-secondary">
-          <p className="eyebrow -mt-3 mb-4">computed from the data</p>
-          <ol className="grid gap-3 ">
-            {insights(rows).map((s, i) => (
-              <li key={i} className="flex gap-3 text-sm"><span className="font-mono text-xs text-accent-foreground"><span className="rounded bg-accent px-1.5 py-0.5">{String(i + 1).padStart(2, "0")}</span></span><span>{s}</span></li>
-            ))}
-          </ol>
-        </Card>
-          <TrendSummary rows={rows} filters={active.map(([k, v]) => `${FIELDS.find((f) => f[0] === k)?.[1]}: ${v}`).join(", ")} />
-        </div>
-      </div>
-    );
-    if (page === 1) return (
-      <div className="grid gap-3 xl:grid-cols-2">
-        <Table title="By Complaint Type" rows={grp(rows, (r) => r.type)} />
-        <Table title="By Channel" rows={grp(rows, (r) => r.ch)} />
-        <Table title="By Region" rows={grp(rows, (r) => r.reg)} />
-        <Table title="By Product Category" rows={grp(rows, (r) => r.prod)} />
-        <Table title="By Agent" rows={grp(rows, (r) => r.agent)} />
-        <Table title="By Quarter" rows={grp(rows, (r) => r.q).sort((a, b) => (a.k < b.k ? -1 : 1))} />
-      </div>
-    );
+      );
+    }
+
     return (
       <div className="space-y-4">
-        <div className="grid gap-3 md:grid-cols-3">
-          <Kpi tone="accent" l="Correlation: response time vs score" v={f1(corr(rows))} s="Pearson r; negative = slower, lower score" />
-          <Kpi l="Low-efficiency share" v={f1((rows.filter((r) => r.eff === "Low").length / Math.max(1, rows.length)) * 100) + "%"} s="Response_Efficiency = Low" />
-          <Kpi l="Escalated satisfied" v={f1(stat(rows.filter((r) => r.status === "Escalated")).sat) + "%"} s="Status = Escalated" />
+        <AIRecommendations rows={rows} filters={filterText} />
+        <div className="grid gap-4 lg:grid-cols-5">
+          <Card
+            title="Priority actions from deterministic rules"
+            description="Available without AI; every statement is calculated from the filtered records"
+            className="lg:col-span-3"
+          >
+            {actions.length ? (
+              <ol className="space-y-3">
+                {actions.map((action, index) => (
+                  <li
+                    key={index}
+                    className="flex gap-3 rounded-xl border border-border/60 bg-background/30 p-4 text-sm leading-relaxed"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 font-mono text-xs text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{action}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <DataNeeded fields="Status, Product, Assigned agent or satisfaction fields to calculate priorities" />
+            )}
+          </Card>
+          <Card
+            title="Recommendation guardrails"
+            description="How this module protects analytical quality"
+            className="lg:col-span-2"
+          >
+            <div className="space-y-4">
+              {[
+                [
+                  ListChecks,
+                  "Aggregated data only",
+                  "Raw complaint rows are never sent to the AI model.",
+                ],
+                [
+                  CheckCircle2,
+                  "Evidence required",
+                  "Prompts require a supporting figure from the active dataset.",
+                ],
+                [
+                  ShieldAlert,
+                  "No invented churn",
+                  "Risk signals are not presented as actual customer churn rates.",
+                ],
+                [
+                  Activity,
+                  "Filter aware",
+                  "Changing any filter resets recommendations to the new scope.",
+                ],
+              ].map(([Icon, title, text]) => {
+                const GuardIcon = Icon as typeof Activity;
+                return (
+                  <div key={String(title)} className="flex gap-3">
+                    <span className="mt-0.5 rounded-lg bg-secondary/15 p-2 text-secondary">
+                      <GuardIcon size={15} />
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium">{String(title)}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        {String(text)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
         </div>
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Card t="Satisfied % by Response Efficiency"><H><BarChart data={grp(rows, (r) => r.eff)}>{grid}<XAxis dataKey="k" {...ax} /><YAxis domain={[0, 100]} {...ax} /><Tooltip {...tip} /><Bar dataKey="sat" fill="var(--chart-1)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
-          <Card t="Satisfied % by Status"><H><BarChart data={grp(rows, (r) => r.status)}>{grid}<XAxis dataKey="k" {...ax} /><YAxis domain={[0, 100]} {...ax} /><Tooltip {...tip} /><Bar dataKey="sat" fill="var(--chart-3)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
-          <Card t="Avg Satisfaction Score by Response Time"><p className="eyebrow -mt-3 mb-3">days · (cases)</p><H><BarChart data={bk}>{grid}<XAxis dataKey="k" {...ax} /><YAxis domain={[0, 5]} {...ax} /><Tooltip {...tip} /><Bar dataKey="score" fill="var(--chart-2)" radius={[4, 4, 0, 0]} label={{ position: "top", fill: "var(--foreground)", fontSize: 11, formatter: (v: any) => Number(v).toFixed(1) }} /></BarChart></H></Card>
-          <Card t="Satisfaction Score Distribution"><H><BarChart data={[1, 2, 3, 4, 5].map((s) => ({ k: String(s), n: rows.filter((r) => r.score === s).length }))}>{grid}<XAxis dataKey="k" {...ax} /><YAxis {...ax} /><Tooltip {...tip} /><Bar dataKey="n" fill="var(--chart-4)" radius={[4, 4, 0, 0]} /></BarChart></H></Card>
-        </div>
+        <Card
+          title="Current analytical scope"
+          description={filterText || "All records in the active dataset"}
+        >
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              ["Complaints", stats.n],
+              ["Satisfied", `${f1(stats.sat)}%`],
+              ["Avg score", f1(stats.score)],
+              ["Avg response", `${f1(stats.rt)} d`],
+            ].map(([label, value]) => (
+              <div
+                key={String(label)}
+                className="rounded-xl border border-border/60 bg-background/30 p-4"
+              >
+                <div className="eyebrow">{label}</div>
+                <div className="mt-2 font-display text-2xl font-semibold">{value}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
     );
   };
 
+  const currentNav = NAV[page] ?? NAV[0];
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-sidebar p-5 text-sidebar-foreground md:flex">
-        <div className="mb-10">
-          <div className="font-mono text-[10px] tracking-[0.2em] text-sidebar-primary">CRM · RETENTION</div>
-          <div className="mt-1 font-display text-2xl leading-tight text-sidebar-accent-foreground">Complaint<br />Intelligence</div>
+    <div className="flex min-h-screen bg-background text-foreground">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar/95 p-5 text-sidebar-foreground md:flex">
+        <div className="mb-8 flex items-center gap-3 px-1">
+          <div className="relative rounded-xl border border-primary/30 bg-primary/10 p-2.5 text-primary">
+            <Activity size={22} />
+            <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-success shadow-[0_0_12px_var(--success)]" />
+          </div>
+          <div>
+            <div className="font-display text-lg font-semibold tracking-tight text-sidebar-accent-foreground">
+              SENTINEL CX
+            </div>
+            <div className="font-mono text-[9px] tracking-[0.18em] text-primary">
+              RETENTION INTELLIGENCE
+            </div>
+          </div>
         </div>
-        <nav className="space-y-1">
-          {NAV.map(([n, I], i) => (
-            <button key={n} onClick={() => setPage(i)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${page === i ? "bg-sidebar-primary text-sidebar-primary-foreground" : "hover:bg-sidebar-accent"}`}>
-              <I size={16} />{n}
-            </button>
-          ))}
+        <div className="eyebrow mb-3 px-3">Analytics modules</div>
+        <nav className="space-y-1.5" aria-label="Dashboard modules">
+          {NAV.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                onClick={() => setPage(index)}
+                className={`group relative flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-xs transition-all ${page === index ? "border-primary/25 bg-sidebar-accent text-sidebar-accent-foreground" : "border-transparent hover:border-sidebar-border hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"}`}
+              >
+                {page === index && (
+                  <span className="absolute -left-5 h-5 w-0.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />
+                )}
+                <Icon size={16} className={page === index ? "text-primary" : ""} />
+                <span>{item.label}</span>
+                {page === index && <ChevronRight size={13} className="ml-auto text-primary" />}
+              </button>
+            );
+          })}
         </nav>
-        <div className="mt-auto rounded-lg border border-sidebar-border p-3 text-xs">
-          <div className="font-mono text-[10px] tracking-widest text-sidebar-primary">DATASET</div>
-          <div className="mt-1">{all.length} records loaded</div>
-          {active.length > 0 && <div className="opacity-70">{rows.length} after filters</div>}
+        <div className="mt-auto rounded-xl border border-sidebar-border bg-background/20 p-4">
+          <div className="flex items-center gap-2 font-mono text-[9px] tracking-widest text-primary">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+            DATASET ONLINE
+          </div>
+          <div className="mt-2 truncate text-xs text-sidebar-accent-foreground" title={sourceName}>
+            {sourceName}
+          </div>
+          <div className="mt-2 flex items-end justify-between">
+            <div>
+              <div className="font-display text-2xl font-semibold text-sidebar-accent-foreground">
+                {all.length}
+              </div>
+              <div className="text-[10px]">records loaded</div>
+            </div>
+            <Database size={18} className="text-sidebar-foreground" />
+          </div>
+          {active.length > 0 && (
+            <div className="mt-2 border-t border-sidebar-border pt-2 text-[10px] text-primary">
+              {rows.length} records after filters
+            </div>
+          )}
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 p-5 md:p-8">
-        <nav className="mb-4 flex gap-1 overflow-x-auto md:hidden">
-          {NAV.map(([n], i) => <button key={n} onClick={() => setPage(i)} className={`field whitespace-nowrap ${page === i ? "bg-primary text-primary-foreground" : ""}`}>{n}</button>)}
+      <main className="scrollbar-thin min-w-0 flex-1 p-4 md:p-6 xl:p-8">
+        <nav
+          className="scrollbar-thin mb-5 flex gap-2 overflow-x-auto pb-1 md:hidden"
+          aria-label="Dashboard modules"
+        >
+          {NAV.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                onClick={() => setPage(index)}
+                className={`field inline-flex shrink-0 items-center gap-2 whitespace-nowrap ${page === index ? "border-primary bg-primary/10 text-primary" : ""}`}
+              >
+                <Icon size={13} />
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
         <header className="mb-6">
           <div className="flex flex-wrap items-end gap-3">
-            <div className="mr-auto">
-              <div className="eyebrow">{String(page + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}</div>
-              <h1 className="font-display text-4xl text-foreground">{NAV[page]![0]}</h1>
+            <div className="mr-auto min-w-52">
+              <div className="eyebrow mb-2 flex items-center gap-2">
+                <span>CX ANALYTICS</span>
+                <ChevronRight size={10} />
+                <span>
+                  {String(page + 1).padStart(2, "0")} / {String(NAV.length).padStart(2, "0")}
+                </span>
+              </div>
+              <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+                {currentNav.label}
+              </h1>
+              <p className="mt-2 text-xs text-muted-foreground">{currentNav.caption}</p>
             </div>
-            {page < 3 && all.length > 0 && (
-              <button className="field inline-flex items-center gap-1.5" onClick={() => setShowF(!showF)}>
-                <SlidersHorizontal size={13} />Filters{active.length > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] text-accent-foreground">{active.length}</span>}
+            {page < 5 && all.length > 0 && (
+              <button
+                className="field inline-flex items-center gap-1.5"
+                onClick={() => setShowFilters(!showFilters)}
+              >
+                <SlidersHorizontal size={13} />
+                Filters
+                {active.length > 0 && (
+                  <span className="rounded bg-primary px-1.5 font-mono text-[10px] text-primary-foreground">
+                    {active.length}
+                  </span>
+                )}
               </button>
             )}
             {all.length > 0 && (
-              <button className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm text-primary-foreground transition hover:opacity-90" onClick={() => download("filtered_complaints.csv", rows)}>
-                <Download size={13} />Export
+              <button
+                className="btn-secondary"
+                onClick={() => download("filtered_complaints.csv", rows)}
+              >
+                <Download size={13} />
+                Export
               </button>
             )}
+            <button
+              className={page === 5 ? "btn-primary" : "btn-secondary"}
+              onClick={() => setPage(5)}
+            >
+              <Upload size={13} />
+              Import data
+            </button>
           </div>
-          {page < 3 && all.length > 0 && (showF || active.length > 0) && (
-            <div className="panel mt-4 flex flex-wrap items-center gap-2 p-3">
-              {FIELDS.map(([k, l]) => (
-                <select key={k} className={`field ${filt[k] ? "border-primary bg-secondary" : ""}`} value={filt[k] || ""} onChange={(e) => setFilt({ ...filt, [k]: e.target.value })}>
-                  <option value="">All {l}</option>
-                  {opts(k).map((o) => <option key={o}>{o}</option>)}
+          {page < 5 && all.length > 0 && (showFilters || active.length > 0) && (
+            <div className="panel fade-up mt-4 flex flex-wrap items-center gap-2 p-3">
+              {FILTERS.filter(([key]) => has(key)).map(([key, label]) => (
+                <select
+                  key={key}
+                  aria-label={`Filter ${label}`}
+                  className={`field ${filt[key] ? "border-primary bg-primary/5 text-primary" : ""}`}
+                  value={filt[key] || ""}
+                  onChange={(event) => setFilt({ ...filt, [key]: event.target.value })}
+                >
+                  <option value="">All {label}</option>
+                  {options(key).map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
                 </select>
               ))}
-              {active.length > 0 && <button className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground" onClick={() => setFilt({})}><X size={12} />Clear</button>}
+              {active.length > 0 && (
+                <button
+                  className="inline-flex items-center gap-1 px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  onClick={() => setFilt({})}
+                >
+                  <X size={12} />
+                  Clear
+                </button>
+              )}
             </div>
           )}
         </header>
         {body()}
+        <footer className="mt-8 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 text-[10px] text-muted-foreground">
+          <span className="mr-auto">SENTINEL CX · Real data. Explainable intelligence.</span>
+          <ArrowUpRight size={11} />
+          <span>{sourceName}</span>
+        </footer>
       </main>
     </div>
   );
