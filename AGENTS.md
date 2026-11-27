@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Dashboard logic lives in src/lib/analytics.ts (ported unchanged from the original app); UI in src/routes/index.tsx. Keep recharts on v2 because the shadcn chart component breaks on v3.

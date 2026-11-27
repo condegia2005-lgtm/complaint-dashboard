@@ -1,0 +1,501 @@
+Row_ID,Complaint_ID,Date,Month,Year,Quarter,Complaint_Type,Channel,Region,Product_Category,Agent_Assigned,Status,Response_Time_Days,Satisfaction_Score,Customer_Satisfied,Response_Efficiency
+1,COMP-0001,11/23/2024,November,2024,Q4,Delivery Issue,Email,Central,Clothing,Agent_Grace,Pending,3.2,2,No,Low
+2,COMP-0002,1/17/2024,January,2024,Q1,Delivery Issue,Phone,Central,Sports Equipment,Agent_David,Resolved,2.8,1,No,Medium
+3,COMP-0003,8/17/2024,August,2024,Q3,Customer Service,Social Media,East,Books,Agent_Carol,Escalated,4,2,No,Low
+4,COMP-0004,4/20/2024,April,2024,Q2,Refund Problem,Live Chat,Central,Books,Agent_Alice,Resolved,0.9,4,Yes,High
+5,COMP-0005,8/23/2024,August,2024,Q3,Billing Error,In-Store,East,Home Appliances,Agent_Bob,Closed,2.1,4,Yes,Medium
+6,COMP-0006,1/24/2024,January,2024,Q1,Customer Service,Email,West,Books,Agent_Henry,Escalated,8.9,3,No,Low
+7,COMP-0007,11/21/2024,November,2024,Q4,Damaged Package,Email,Central,Food & Beverage,Agent_David,Resolved,2.1,4,Yes,Medium
+8,COMP-0008,3/24/2024,March,2024,Q1,Billing Error,Phone,East,Electronics,Agent_David,Resolved,4.7,4,Yes,Low
+9,COMP-0009,1/17/2024,January,2024,Q1,Damaged Package,In-Store,East,Home Appliances,Agent_Henry,Resolved,0.8,5,Yes,High
+10,COMP-0010,7/21/2024,July,2024,Q3,Late Delivery,In-Store,Central,Books,Agent_Grace,Pending,2.7,2,No,Medium
+11,COMP-0011,10/25/2024,October,2024,Q4,Product Defect,Email,North,Clothing,Agent_Carol,Resolved,5,4,Yes,Low
+12,COMP-0012,11/17/2024,November,2024,Q4,Delivery Issue,In-Store,West,Books,Agent_Alice,Pending,5,3,No,Low
+13,COMP-0013,12/14/2024,December,2024,Q4,Wrong Item,Live Chat,North,Books,Agent_Grace,Pending,4.7,3,No,Low
+14,COMP-0014,3/21/2024,March,2024,Q1,Billing Error,In-Store,South,Clothing,Agent_Eve,Closed,3.6,3,No,Low
+15,COMP-0015,11/23/2024,November,2024,Q4,Billing Error,In-Store,North,Toys,Agent_Henry,Resolved,2.2,2,No,Medium
+16,COMP-0016,1/10/2024,January,2024,Q1,Delivery Issue,Phone,North,Home Appliances,Agent_Bob,Resolved,4.9,5,Yes,Low
+17,COMP-0017,2/13/2024,February,2024,Q1,Wrong Item,Phone,South,Beauty Products,Agent_Carol,Escalated,8.9,2,No,Low
+18,COMP-0018,5/15/2024,May,2024,Q2,Billing Error,Phone,East,Sports Equipment,Agent_Frank,Pending,6.8,3,No,Low
+19,COMP-0019,8/12/2024,August,2024,Q3,Late Delivery,Email,Central,Home Appliances,Agent_David,Resolved,1.6,4,Yes,Medium
+20,COMP-0020,1/4/2024,January,2024,Q1,Delivery Issue,Live Chat,North,Home Appliances,Agent_Eve,Pending,3.1,5,Yes,Low
+21,COMP-0021,12/8/2024,December,2024,Q4,Billing Error,In-Store,West,Home Appliances,Agent_Henry,Resolved,3.8,5,Yes,Low
+22,COMP-0022,7/27/2024,July,2024,Q3,Delivery Issue,Social Media,North,Clothing,Agent_Alice,Resolved,2.4,3,No,Medium
+23,COMP-0023,7/25/2024,July,2024,Q3,Wrong Item,In-Store,West,Food & Beverage,Agent_Grace,Escalated,4.5,1,No,Low
+24,COMP-0024,4/3/2024,April,2024,Q2,Product Defect,In-Store,North,Electronics,Agent_Alice,Resolved,4.7,3,No,Low
+25,COMP-0025,2/17/2024,February,2024,Q1,Late Delivery,Phone,West,Electronics,Agent_Carol,Escalated,4.8,1,No,Low
+26,COMP-0026,7/13/2024,July,2024,Q3,Delivery Issue,Live Chat,West,Beauty Products,Agent_Carol,Resolved,4.7,4,Yes,Low
+27,COMP-0027,4/7/2024,April,2024,Q2,Product Defect,Live Chat,North,Electronics,Agent_Henry,Closed,2.7,4,Yes,Medium
+28,COMP-0028,9/14/2024,September,2024,Q3,Late Delivery,Phone,North,Clothing,Agent_David,Resolved,0.8,5,Yes,High
+29,COMP-0029,7/25/2024,July,2024,Q3,Delivery Issue,In-Store,North,Sports Equipment,Agent_Frank,Escalated,5.2,2,No,Low
+30,COMP-0030,5/13/2024,May,2024,Q2,Delivery Issue,Live Chat,West,Toys,Agent_Bob,Pending,3.2,3,No,Low
+31,COMP-0031,1/5/2024,January,2024,Q1,Billing Error,Phone,Central,Books,Agent_Carol,Closed,4,1,No,Low
+32,COMP-0032,6/27/2024,June,2024,Q2,Late Delivery,In-Store,East,Electronics,Agent_Eve,Escalated,5.8,1,No,Low
+33,COMP-0033,12/5/2024,December,2024,Q4,Delivery Issue,In-Store,South,Books,Agent_Eve,Escalated,5.3,3,No,Low
+34,COMP-0034,11/5/2024,November,2024,Q4,Delivery Issue,In-Store,West,Books,Agent_Alice,Resolved,3.6,5,Yes,Low
+35,COMP-0035,2/17/2024,February,2024,Q1,Customer Service,Phone,East,Food & Beverage,Agent_Henry,Escalated,4.2,1,No,Low
+36,COMP-0036,10/9/2024,October,2024,Q4,Wrong Item,Phone,Central,Electronics,Agent_Frank,Pending,2.6,5,Yes,Medium
+37,COMP-0037,10/25/2024,October,2024,Q4,Billing Error,Email,East,Home Appliances,Agent_David,Resolved,0.7,4,Yes,High
+38,COMP-0038,12/7/2024,December,2024,Q4,Delivery Issue,In-Store,South,Home Appliances,Agent_Carol,Escalated,8.4,1,No,Low
+39,COMP-0039,3/31/2024,March,2024,Q1,Late Delivery,Social Media,South,Books,Agent_Carol,Resolved,3.8,3,No,Low
+40,COMP-0040,12/25/2024,December,2024,Q4,Delivery Issue,Social Media,East,Books,Agent_David,Escalated,8.3,1,No,Low
+41,COMP-0041,4/24/2024,April,2024,Q2,Delivery Issue,Live Chat,East,Sports Equipment,Agent_Frank,Resolved,2,5,Yes,Medium
+42,COMP-0042,1/15/2024,January,2024,Q1,Delivery Issue,Live Chat,North,Clothing,Agent_Grace,Closed,1.5,5,Yes,Medium
+43,COMP-0043,6/25/2024,June,2024,Q2,Wrong Item,Social Media,Central,Home Appliances,Agent_Eve,Resolved,3.2,4,Yes,Low
+44,COMP-0044,1/23/2024,January,2024,Q1,Wrong Item,Phone,East,Sports Equipment,Agent_Bob,Resolved,4.7,4,Yes,Low
+45,COMP-0045,12/6/2024,December,2024,Q4,Late Delivery,Live Chat,Central,Books,Agent_Grace,Pending,5.3,1,No,Low
+46,COMP-0046,6/16/2024,June,2024,Q2,Product Defect,Social Media,South,Books,Agent_Grace,Resolved,1.1,5,Yes,Medium
+47,COMP-0047,10/7/2024,October,2024,Q4,Damaged Package,In-Store,East,Beauty Products,Agent_Henry,Resolved,1.4,5,Yes,Medium
+48,COMP-0048,8/14/2024,August,2024,Q3,Customer Service,Phone,North,Books,Agent_Frank,Resolved,4.1,5,Yes,Low
+49,COMP-0049,2/17/2024,February,2024,Q1,Damaged Package,Phone,South,Electronics,Agent_Alice,Escalated,7.4,1,No,Low
+50,COMP-0050,5/5/2024,May,2024,Q2,Refund Problem,In-Store,South,Sports Equipment,Agent_Henry,Pending,5.8,1,No,Low
+51,COMP-0051,7/23/2024,July,2024,Q3,Delivery Issue,Email,West,Home Appliances,Agent_Carol,Pending,2,4,Yes,Medium
+52,COMP-0052,12/22/2024,December,2024,Q4,Billing Error,Social Media,South,Beauty Products,Agent_Frank,Resolved,1.6,5,Yes,Medium
+53,COMP-0053,8/14/2024,August,2024,Q3,Customer Service,In-Store,West,Food & Beverage,Agent_Henry,Pending,4.5,5,Yes,Low
+54,COMP-0054,8/18/2024,August,2024,Q3,Product Defect,In-Store,West,Home Appliances,Agent_Eve,Resolved,3.4,4,Yes,Low
+55,COMP-0055,8/13/2024,August,2024,Q3,Delivery Issue,In-Store,North,Food & Beverage,Agent_Carol,Resolved,1.7,4,Yes,Medium
+56,COMP-0056,4/28/2024,April,2024,Q2,Product Defect,Live Chat,Central,Beauty Products,Agent_Grace,Resolved,1.5,5,Yes,Medium
+57,COMP-0057,2/1/2024,February,2024,Q1,Delivery Issue,Email,Central,Sports Equipment,Agent_Henry,Resolved,4.6,4,Yes,Low
+58,COMP-0058,1/4/2024,January,2024,Q1,Late Delivery,Social Media,Central,Home Appliances,Agent_Henry,Resolved,2.3,5,Yes,Medium
+59,COMP-0059,4/22/2024,April,2024,Q2,Product Defect,Social Media,South,Beauty Products,Agent_Carol,Resolved,2.2,4,Yes,Medium
+60,COMP-0060,11/14/2024,November,2024,Q4,Billing Error,Email,West,Food & Beverage,Agent_Henry,Closed,2.8,4,Yes,Medium
+61,COMP-0061,4/3/2024,April,2024,Q2,Delivery Issue,Social Media,East,Sports Equipment,Agent_Eve,Resolved,1.5,4,Yes,Medium
+62,COMP-0062,2/11/2024,February,2024,Q1,Billing Error,Phone,North,Electronics,Agent_Alice,Pending,2.3,5,Yes,Medium
+63,COMP-0063,5/6/2024,May,2024,Q2,Delivery Issue,Email,Central,Home Appliances,Agent_Henry,Resolved,1.2,4,Yes,Medium
+64,COMP-0064,12/24/2024,December,2024,Q4,Product Defect,Email,South,Books,Agent_Bob,Resolved,3.2,5,Yes,Low
+65,COMP-0065,10/23/2024,October,2024,Q4,Delivery Issue,Social Media,South,Clothing,Agent_David,Resolved,3.5,5,Yes,Low
+66,COMP-0066,2/22/2024,February,2024,Q1,Customer Service,In-Store,North,Toys,Agent_Grace,Resolved,3.6,5,Yes,Low
+67,COMP-0067,12/4/2024,December,2024,Q4,Product Defect,Social Media,North,Sports Equipment,Agent_Frank,Resolved,2,5,Yes,Medium
+68,COMP-0068,11/21/2024,November,2024,Q4,Late Delivery,In-Store,East,Beauty Products,Agent_Henry,Resolved,1.2,4,Yes,Medium
+69,COMP-0069,8/11/2024,August,2024,Q3,Damaged Package,Email,East,Beauty Products,Agent_David,Pending,3.6,2,No,Low
+70,COMP-0070,8/25/2024,August,2024,Q3,Billing Error,Live Chat,South,Beauty Products,Agent_David,Pending,3.7,3,No,Low
+71,COMP-0071,6/30/2024,June,2024,Q2,Wrong Item,Live Chat,Central,Electronics,Agent_David,Resolved,4.5,4,Yes,Low
+72,COMP-0072,2/13/2024,February,2024,Q1,Delivery Issue,Social Media,West,Beauty Products,Agent_Alice,Resolved,3,2,No,Medium
+73,COMP-0073,2/17/2024,February,2024,Q1,Product Defect,Live Chat,West,Toys,Agent_Grace,Resolved,1.6,5,Yes,Medium
+74,COMP-0074,10/8/2024,October,2024,Q4,Product Defect,Email,South,Toys,Agent_Bob,Pending,3.4,3,No,Low
+75,COMP-0075,10/1/2024,October,2024,Q4,Refund Problem,Live Chat,Central,Books,Agent_Bob,Pending,3,4,Yes,Medium
+76,COMP-0076,4/9/2024,April,2024,Q2,Product Defect,Phone,East,Electronics,Agent_Alice,Resolved,1.9,5,Yes,Medium
+77,COMP-0077,10/10/2024,October,2024,Q4,Product Defect,Email,North,Books,Agent_Henry,Closed,2.9,4,Yes,Medium
+78,COMP-0078,9/2/2024,September,2024,Q3,Billing Error,Social Media,North,Clothing,Agent_Grace,Resolved,0.7,5,Yes,High
+79,COMP-0079,9/8/2024,September,2024,Q3,Delivery Issue,In-Store,East,Clothing,Agent_David,Pending,2.3,2,No,Medium
+80,COMP-0080,3/1/2024,March,2024,Q1,Billing Error,In-Store,West,Beauty Products,Agent_Henry,Resolved,3.2,4,Yes,Low
+81,COMP-0081,6/1/2024,June,2024,Q2,Damaged Package,In-Store,North,Home Appliances,Agent_David,Closed,1.9,4,Yes,Medium
+82,COMP-0082,5/15/2024,May,2024,Q2,Customer Service,Email,West,Beauty Products,Agent_Henry,Resolved,1.3,4,Yes,Medium
+83,COMP-0083,5/29/2024,May,2024,Q2,Delivery Issue,Email,South,Books,Agent_David,Resolved,1.8,5,Yes,Medium
+84,COMP-0084,8/5/2024,August,2024,Q3,Delivery Issue,Phone,North,Electronics,Agent_Carol,Resolved,1.2,4,Yes,Medium
+85,COMP-0085,6/6/2024,June,2024,Q2,Customer Service,Social Media,East,Sports Equipment,Agent_Eve,Escalated,8.6,1,No,Low
+86,COMP-0086,9/13/2024,September,2024,Q3,Billing Error,Live Chat,Central,Books,Agent_Alice,Resolved,3.2,5,Yes,Low
+87,COMP-0087,2/16/2024,February,2024,Q1,Delivery Issue,Email,East,Electronics,Agent_Carol,Pending,6.3,2,No,Low
+88,COMP-0088,8/28/2024,August,2024,Q3,Billing Error,Social Media,West,Clothing,Agent_Henry,Resolved,1.8,5,Yes,Medium
+89,COMP-0089,6/27/2024,June,2024,Q2,Product Defect,Social Media,West,Books,Agent_Grace,Resolved,1,4,Yes,High
+90,COMP-0090,10/8/2024,October,2024,Q4,Delivery Issue,Social Media,Central,Electronics,Agent_Henry,Resolved,1.6,4,Yes,Medium
+91,COMP-0091,7/30/2024,July,2024,Q3,Delivery Issue,Social Media,North,Home Appliances,Agent_Eve,Resolved,3.3,3,No,Low
+92,COMP-0092,10/8/2024,October,2024,Q4,Delivery Issue,Email,Central,Home Appliances,Agent_Carol,Resolved,4.5,3,No,Low
+93,COMP-0093,6/8/2024,June,2024,Q2,Billing Error,Email,West,Clothing,Agent_Carol,Pending,2.5,5,Yes,Medium
+94,COMP-0094,9/12/2024,September,2024,Q3,Late Delivery,Social Media,West,Home Appliances,Agent_Henry,Resolved,3.7,3,No,Low
+95,COMP-0095,10/9/2024,October,2024,Q4,Delivery Issue,Phone,North,Books,Agent_Grace,Resolved,3.2,4,Yes,Low
+96,COMP-0096,6/23/2024,June,2024,Q2,Late Delivery,Live Chat,Central,Beauty Products,Agent_Carol,Resolved,4.2,3,No,Low
+97,COMP-0097,8/16/2024,August,2024,Q3,Billing Error,Social Media,East,Home Appliances,Agent_David,Resolved,3,4,Yes,Medium
+98,COMP-0098,10/19/2024,October,2024,Q4,Product Defect,Social Media,West,Sports Equipment,Agent_Carol,Escalated,6.1,1,No,Low
+99,COMP-0099,9/10/2024,September,2024,Q3,Refund Problem,Email,West,Clothing,Agent_Henry,Resolved,4.8,3,No,Low
+100,COMP-0100,1/8/2024,January,2024,Q1,Wrong Item,Social Media,East,Toys,Agent_Grace,Resolved,3.4,2,No,Low
+101,COMP-0101,11/28/2024,November,2024,Q4,Delivery Issue,Live Chat,West,Electronics,Agent_Bob,Resolved,3.5,4,Yes,Low
+102,COMP-0102,4/30/2024,April,2024,Q2,Customer Service,Social Media,North,Clothing,Agent_Henry,Closed,4,4,Yes,Low
+103,COMP-0103,3/26/2024,March,2024,Q1,Customer Service,Live Chat,East,Toys,Agent_Grace,Closed,1.1,4,Yes,Medium
+104,COMP-0104,3/15/2024,March,2024,Q1,Delivery Issue,Phone,North,Sports Equipment,Agent_David,Resolved,3.6,2,No,Low
+105,COMP-0105,9/11/2024,September,2024,Q3,Late Delivery,Live Chat,North,Beauty Products,Agent_Eve,Resolved,2.6,3,No,Medium
+106,COMP-0106,12/12/2024,December,2024,Q4,Billing Error,Live Chat,West,Books,Agent_Henry,Resolved,4.8,5,Yes,Low
+107,COMP-0107,6/3/2024,June,2024,Q2,Delivery Issue,In-Store,East,Books,Agent_Eve,Resolved,2.7,2,No,Medium
+108,COMP-0108,1/12/2024,January,2024,Q1,Refund Problem,Email,Central,Beauty Products,Agent_Eve,Pending,3.4,4,Yes,Low
+109,COMP-0109,4/27/2024,April,2024,Q2,Customer Service,Phone,North,Electronics,Agent_Eve,Resolved,3.4,4,Yes,Low
+110,COMP-0110,8/13/2024,August,2024,Q3,Delivery Issue,Live Chat,West,Food & Beverage,Agent_David,Resolved,1.1,5,Yes,Medium
+111,COMP-0111,3/8/2024,March,2024,Q1,Wrong Item,Live Chat,South,Books,Agent_Henry,Escalated,5.8,2,No,Low
+112,COMP-0112,5/31/2024,May,2024,Q2,Wrong Item,Phone,South,Sports Equipment,Agent_Frank,Resolved,1,5,Yes,High
+113,COMP-0113,2/16/2024,February,2024,Q1,Wrong Item,Live Chat,Central,Sports Equipment,Agent_Frank,Resolved,2.9,3,No,Medium
+114,COMP-0114,2/25/2024,February,2024,Q1,Customer Service,Live Chat,Central,Home Appliances,Agent_Bob,Resolved,3.3,5,Yes,Low
+115,COMP-0115,11/21/2024,November,2024,Q4,Damaged Package,Phone,North,Electronics,Agent_Eve,Closed,1.9,3,No,Medium
+116,COMP-0116,9/9/2024,September,2024,Q3,Delivery Issue,Live Chat,Central,Sports Equipment,Agent_Carol,Resolved,2.9,3,No,Medium
+117,COMP-0117,7/31/2024,July,2024,Q3,Customer Service,Live Chat,North,Toys,Agent_David,Escalated,7.1,3,No,Low
+118,COMP-0118,8/15/2024,August,2024,Q3,Billing Error,Live Chat,Central,Toys,Agent_Alice,Resolved,2.1,5,Yes,Medium
+119,COMP-0119,7/22/2024,July,2024,Q3,Product Defect,Email,South,Electronics,Agent_Alice,Closed,3.8,5,Yes,Low
+120,COMP-0120,6/19/2024,June,2024,Q2,Delivery Issue,In-Store,South,Home Appliances,Agent_David,Resolved,3,1,No,Medium
+121,COMP-0121,6/17/2024,June,2024,Q2,Wrong Item,Phone,South,Books,Agent_Carol,Escalated,7,1,No,Low
+122,COMP-0122,2/26/2024,February,2024,Q1,Customer Service,Phone,Central,Toys,Agent_Alice,Resolved,0.6,5,Yes,High
+123,COMP-0123,3/30/2024,March,2024,Q1,Product Defect,Email,West,Beauty Products,Agent_Frank,Resolved,2.4,2,No,Medium
+124,COMP-0124,9/19/2024,September,2024,Q3,Customer Service,In-Store,East,Beauty Products,Agent_Alice,Resolved,1.5,5,Yes,Medium
+125,COMP-0125,2/1/2024,February,2024,Q1,Refund Problem,Social Media,North,Clothing,Agent_Frank,Escalated,6.1,1,No,Low
+126,COMP-0126,11/7/2024,November,2024,Q4,Delivery Issue,Live Chat,West,Books,Agent_Henry,Resolved,3.3,4,Yes,Low
+127,COMP-0127,9/15/2024,September,2024,Q3,Customer Service,In-Store,South,Sports Equipment,Agent_Henry,Resolved,3.7,5,Yes,Low
+128,COMP-0128,4/26/2024,April,2024,Q2,Product Defect,Live Chat,West,Toys,Agent_Eve,Escalated,6,2,No,Low
+129,COMP-0129,7/10/2024,July,2024,Q3,Refund Problem,Email,North,Sports Equipment,Agent_Bob,Pending,4.4,1,No,Low
+130,COMP-0130,7/9/2024,July,2024,Q3,Damaged Package,Live Chat,North,Sports Equipment,Agent_Frank,Pending,4.9,4,Yes,Low
+131,COMP-0131,12/6/2024,December,2024,Q4,Late Delivery,Live Chat,Central,Books,Agent_Frank,Resolved,4.6,1,No,Low
+132,COMP-0132,2/23/2024,February,2024,Q1,Billing Error,Email,East,Toys,Agent_Bob,Resolved,3.5,2,No,Low
+133,COMP-0133,5/22/2024,May,2024,Q2,Billing Error,In-Store,Central,Electronics,Agent_Eve,Escalated,8.2,3,No,Low
+134,COMP-0134,1/15/2024,January,2024,Q1,Delivery Issue,Email,South,Food & Beverage,Agent_Grace,Pending,3.5,3,No,Low
+135,COMP-0135,2/5/2024,February,2024,Q1,Delivery Issue,Phone,West,Sports Equipment,Agent_Henry,Pending,2.2,4,Yes,Medium
+136,COMP-0136,6/23/2024,June,2024,Q2,Delivery Issue,In-Store,North,Electronics,Agent_Carol,Resolved,2,5,Yes,Medium
+137,COMP-0137,3/21/2024,March,2024,Q1,Wrong Item,Social Media,West,Beauty Products,Agent_Grace,Resolved,0.9,5,Yes,High
+138,COMP-0138,5/19/2024,May,2024,Q2,Delivery Issue,In-Store,West,Books,Agent_Alice,Resolved,2.1,2,No,Medium
+139,COMP-0139,4/22/2024,April,2024,Q2,Product Defect,Phone,South,Books,Agent_Eve,Pending,2,3,No,Medium
+140,COMP-0140,6/16/2024,June,2024,Q2,Delivery Issue,In-Store,South,Toys,Agent_Bob,Resolved,2.4,2,No,Medium
+141,COMP-0141,7/22/2024,July,2024,Q3,Damaged Package,Live Chat,Central,Sports Equipment,Agent_Grace,Resolved,0.6,5,Yes,High
+142,COMP-0142,12/29/2024,December,2024,Q4,Customer Service,Phone,Central,Beauty Products,Agent_Frank,Resolved,2.3,5,Yes,Medium
+143,COMP-0143,2/15/2024,February,2024,Q1,Billing Error,Email,West,Books,Agent_Frank,Resolved,2.5,3,No,Medium
+144,COMP-0144,4/23/2024,April,2024,Q2,Product Defect,In-Store,South,Toys,Agent_Frank,Resolved,2.8,2,No,Medium
+145,COMP-0145,11/26/2024,November,2024,Q4,Damaged Package,In-Store,South,Clothing,Agent_Carol,Resolved,1.2,4,Yes,Medium
+146,COMP-0146,11/17/2024,November,2024,Q4,Billing Error,In-Store,Central,Toys,Agent_Frank,Escalated,7.8,1,No,Low
+147,COMP-0147,3/18/2024,March,2024,Q1,Billing Error,In-Store,North,Toys,Agent_Bob,Resolved,3.3,4,Yes,Low
+148,COMP-0148,6/7/2024,June,2024,Q2,Billing Error,Email,Central,Sports Equipment,Agent_Henry,Resolved,2.2,3,No,Medium
+149,COMP-0149,10/24/2024,October,2024,Q4,Billing Error,In-Store,South,Toys,Agent_Henry,Escalated,8.5,1,No,Low
+150,COMP-0150,9/13/2024,September,2024,Q3,Delivery Issue,Live Chat,North,Food & Beverage,Agent_Alice,Resolved,1,5,Yes,High
+151,COMP-0151,5/6/2024,May,2024,Q2,Wrong Item,Live Chat,East,Books,Agent_Grace,Closed,2.6,4,Yes,Medium
+152,COMP-0152,7/28/2024,July,2024,Q3,Wrong Item,Live Chat,North,Toys,Agent_Bob,Pending,2.3,4,Yes,Medium
+153,COMP-0153,10/12/2024,October,2024,Q4,Customer Service,In-Store,South,Toys,Agent_Bob,Resolved,3.8,4,Yes,Low
+154,COMP-0154,10/25/2024,October,2024,Q4,Customer Service,Social Media,South,Clothing,Agent_Eve,Closed,1.9,4,Yes,Medium
+155,COMP-0155,10/13/2024,October,2024,Q4,Product Defect,In-Store,North,Sports Equipment,Agent_Frank,Escalated,8.1,2,No,Low
+156,COMP-0156,1/10/2024,January,2024,Q1,Product Defect,Social Media,South,Home Appliances,Agent_Carol,Resolved,1.5,5,Yes,Medium
+157,COMP-0157,3/20/2024,March,2024,Q1,Delivery Issue,In-Store,North,Toys,Agent_Carol,Escalated,4.5,2,No,Low
+158,COMP-0158,11/1/2024,November,2024,Q4,Product Defect,Phone,West,Electronics,Agent_Grace,Resolved,4.2,4,Yes,Low
+159,COMP-0159,7/5/2024,July,2024,Q3,Customer Service,Social Media,South,Home Appliances,Agent_Eve,Resolved,2.5,3,No,Medium
+160,COMP-0160,8/28/2024,August,2024,Q3,Late Delivery,Social Media,West,Books,Agent_Grace,Resolved,3.6,4,Yes,Low
+161,COMP-0161,9/14/2024,September,2024,Q3,Billing Error,Phone,East,Electronics,Agent_Henry,Closed,3.5,5,Yes,Low
+162,COMP-0162,7/9/2024,July,2024,Q3,Billing Error,Live Chat,North,Food & Beverage,Agent_Eve,Resolved,4.3,5,Yes,Low
+163,COMP-0163,8/18/2024,August,2024,Q3,Late Delivery,Phone,West,Toys,Agent_Alice,Resolved,2.5,5,Yes,Medium
+164,COMP-0164,7/31/2024,July,2024,Q3,Delivery Issue,Live Chat,South,Electronics,Agent_Frank,Resolved,1.6,5,Yes,Medium
+165,COMP-0165,2/20/2024,February,2024,Q1,Damaged Package,Live Chat,West,Food & Beverage,Agent_Henry,Pending,6,1,No,Low
+166,COMP-0166,8/17/2024,August,2024,Q3,Customer Service,Phone,Central,Sports Equipment,Agent_Bob,Closed,1.1,2,No,Medium
+167,COMP-0167,5/27/2024,May,2024,Q2,Delivery Issue,In-Store,West,Clothing,Agent_Bob,Resolved,1.6,5,Yes,Medium
+168,COMP-0168,9/12/2024,September,2024,Q3,Customer Service,Phone,East,Sports Equipment,Agent_Alice,Resolved,2.8,2,No,Medium
+169,COMP-0169,11/10/2024,November,2024,Q4,Product Defect,In-Store,East,Clothing,Agent_Alice,Pending,2.9,4,Yes,Medium
+170,COMP-0170,7/18/2024,July,2024,Q3,Damaged Package,Email,East,Clothing,Agent_Frank,Resolved,2.2,3,No,Medium
+171,COMP-0171,5/3/2024,May,2024,Q2,Wrong Item,Live Chat,South,Electronics,Agent_Frank,Pending,5.9,2,No,Low
+172,COMP-0172,10/6/2024,October,2024,Q4,Product Defect,Social Media,South,Food & Beverage,Agent_Bob,Pending,6.2,2,No,Low
+173,COMP-0173,8/22/2024,August,2024,Q3,Delivery Issue,Live Chat,East,Sports Equipment,Agent_Henry,Resolved,4.1,5,Yes,Low
+174,COMP-0174,5/9/2024,May,2024,Q2,Delivery Issue,Email,East,Books,Agent_Bob,Pending,3.4,5,Yes,Low
+175,COMP-0175,7/7/2024,July,2024,Q3,Billing Error,Live Chat,South,Beauty Products,Agent_Henry,Resolved,2.5,5,Yes,Medium
+176,COMP-0176,7/7/2024,July,2024,Q3,Late Delivery,Email,West,Food & Beverage,Agent_Eve,Resolved,4.1,4,Yes,Low
+177,COMP-0177,6/13/2024,June,2024,Q2,Delivery Issue,Social Media,South,Beauty Products,Agent_Frank,Resolved,1.8,5,Yes,Medium
+178,COMP-0178,8/16/2024,August,2024,Q3,Delivery Issue,Live Chat,North,Clothing,Agent_Grace,Escalated,5.8,3,No,Low
+179,COMP-0179,7/5/2024,July,2024,Q3,Billing Error,In-Store,West,Electronics,Agent_Carol,Pending,2.8,1,No,Medium
+180,COMP-0180,2/4/2024,February,2024,Q1,Delivery Issue,Email,Central,Food & Beverage,Agent_Henry,Pending,3.8,5,Yes,Low
+181,COMP-0181,7/8/2024,July,2024,Q3,Product Defect,Social Media,East,Books,Agent_David,Escalated,6.9,2,No,Low
+182,COMP-0182,2/28/2024,February,2024,Q1,Delivery Issue,Email,East,Books,Agent_Henry,Resolved,2.8,5,Yes,Medium
+183,COMP-0183,4/19/2024,April,2024,Q2,Refund Problem,Email,South,Clothing,Agent_Henry,Resolved,4.6,3,No,Low
+184,COMP-0184,3/29/2024,March,2024,Q1,Late Delivery,Live Chat,East,Clothing,Agent_Eve,Resolved,0.9,5,Yes,High
+185,COMP-0185,6/2/2024,June,2024,Q2,Damaged Package,Live Chat,Central,Home Appliances,Agent_Bob,Pending,6.6,2,No,Low
+186,COMP-0186,4/12/2024,April,2024,Q2,Wrong Item,In-Store,East,Beauty Products,Agent_Carol,Resolved,2.7,3,No,Medium
+187,COMP-0187,11/9/2024,November,2024,Q4,Late Delivery,Social Media,Central,Sports Equipment,Agent_Grace,Resolved,2.3,4,Yes,Medium
+188,COMP-0188,10/21/2024,October,2024,Q4,Delivery Issue,In-Store,East,Food & Beverage,Agent_Carol,Closed,2.9,3,No,Medium
+189,COMP-0189,3/7/2024,March,2024,Q1,Billing Error,Phone,East,Food & Beverage,Agent_Carol,Closed,1.2,2,No,Medium
+190,COMP-0190,6/14/2024,June,2024,Q2,Late Delivery,Live Chat,North,Books,Agent_David,Resolved,4.8,4,Yes,Low
+191,COMP-0191,11/21/2024,November,2024,Q4,Refund Problem,Email,Central,Food & Beverage,Agent_Carol,Resolved,3.3,4,Yes,Low
+192,COMP-0192,3/28/2024,March,2024,Q1,Customer Service,In-Store,North,Electronics,Agent_Bob,Pending,5,5,Yes,Low
+193,COMP-0193,1/24/2024,January,2024,Q1,Late Delivery,In-Store,West,Electronics,Agent_Henry,Escalated,5.3,1,No,Low
+194,COMP-0194,11/17/2024,November,2024,Q4,Billing Error,Social Media,East,Beauty Products,Agent_Bob,Pending,3.5,2,No,Low
+195,COMP-0195,12/18/2024,December,2024,Q4,Delivery Issue,In-Store,South,Toys,Agent_Frank,Resolved,2.7,2,No,Medium
+196,COMP-0196,6/25/2024,June,2024,Q2,Refund Problem,Live Chat,South,Beauty Products,Agent_Bob,Resolved,2.2,4,Yes,Medium
+197,COMP-0197,5/16/2024,May,2024,Q2,Billing Error,In-Store,West,Home Appliances,Agent_Carol,Resolved,0.7,5,Yes,High
+198,COMP-0198,6/16/2024,June,2024,Q2,Late Delivery,In-Store,West,Beauty Products,Agent_Eve,Pending,2.9,2,No,Medium
+199,COMP-0199,9/11/2024,September,2024,Q3,Delivery Issue,Phone,Central,Toys,Agent_Alice,Closed,2.5,5,Yes,Medium
+200,COMP-0200,1/26/2024,January,2024,Q1,Product Defect,Live Chat,Central,Electronics,Agent_Bob,Pending,6.2,2,No,Low
+201,COMP-0201,8/8/2024,August,2024,Q3,Delivery Issue,Email,West,Electronics,Agent_David,Resolved,2.1,3,No,Medium
+202,COMP-0202,7/4/2024,July,2024,Q3,Billing Error,Live Chat,Central,Clothing,Agent_Carol,Resolved,2.8,4,Yes,Medium
+203,COMP-0203,2/19/2024,February,2024,Q1,Product Defect,Phone,South,Sports Equipment,Agent_Alice,Escalated,5.7,3,No,Low
+204,COMP-0204,1/24/2024,January,2024,Q1,Delivery Issue,Phone,Central,Food & Beverage,Agent_Frank,Pending,6,2,No,Low
+205,COMP-0205,11/9/2024,November,2024,Q4,Product Defect,In-Store,East,Beauty Products,Agent_Eve,Resolved,3.3,5,Yes,Low
+206,COMP-0206,8/31/2024,August,2024,Q3,Damaged Package,In-Store,East,Electronics,Agent_Henry,Resolved,3.5,5,Yes,Low
+207,COMP-0207,5/15/2024,May,2024,Q2,Refund Problem,Email,Central,Beauty Products,Agent_Carol,Escalated,7.9,2,No,Low
+208,COMP-0208,9/25/2024,September,2024,Q3,Customer Service,Phone,North,Clothing,Agent_David,Pending,6.2,1,No,Low
+209,COMP-0209,1/10/2024,January,2024,Q1,Billing Error,In-Store,Central,Beauty Products,Agent_Alice,Resolved,2.4,2,No,Medium
+210,COMP-0210,12/27/2024,December,2024,Q4,Delivery Issue,In-Store,West,Toys,Agent_Carol,Resolved,2,4,Yes,Medium
+211,COMP-0211,8/23/2024,August,2024,Q3,Late Delivery,Live Chat,Central,Beauty Products,Agent_David,Resolved,2.1,4,Yes,Medium
+212,COMP-0212,5/6/2024,May,2024,Q2,Product Defect,Live Chat,South,Beauty Products,Agent_Frank,Resolved,4.7,5,Yes,Low
+213,COMP-0213,9/2/2024,September,2024,Q3,Product Defect,Email,Central,Sports Equipment,Agent_Grace,Closed,3.4,3,No,Low
+214,COMP-0214,6/25/2024,June,2024,Q2,Refund Problem,Email,East,Beauty Products,Agent_Eve,Escalated,5.5,1,No,Low
+215,COMP-0215,9/2/2024,September,2024,Q3,Delivery Issue,Live Chat,South,Clothing,Agent_David,Escalated,5.4,2,No,Low
+216,COMP-0216,5/4/2024,May,2024,Q2,Delivery Issue,Email,West,Toys,Agent_Henry,Closed,1.7,2,No,Medium
+217,COMP-0217,2/21/2024,February,2024,Q1,Customer Service,Phone,West,Beauty Products,Agent_Henry,Resolved,4.8,5,Yes,Low
+218,COMP-0218,11/29/2024,November,2024,Q4,Delivery Issue,Email,Central,Home Appliances,Agent_Alice,Closed,2,4,Yes,Medium
+219,COMP-0219,3/30/2024,March,2024,Q1,Product Defect,Social Media,West,Food & Beverage,Agent_Eve,Escalated,8.7,1,No,Low
+220,COMP-0220,1/20/2024,January,2024,Q1,Delivery Issue,Live Chat,West,Beauty Products,Agent_Carol,Pending,2.5,5,Yes,Medium
+221,COMP-0221,9/15/2024,September,2024,Q3,Billing Error,Social Media,East,Food & Beverage,Agent_Alice,Resolved,1,4,Yes,High
+222,COMP-0222,6/21/2024,June,2024,Q2,Wrong Item,Social Media,West,Toys,Agent_Bob,Pending,5.8,1,No,Low
+223,COMP-0223,7/24/2024,July,2024,Q3,Customer Service,Phone,North,Books,Agent_Grace,Resolved,1.1,4,Yes,Medium
+224,COMP-0224,4/30/2024,April,2024,Q2,Billing Error,In-Store,North,Books,Agent_Frank,Resolved,2,4,Yes,Medium
+225,COMP-0225,12/20/2024,December,2024,Q4,Delivery Issue,In-Store,East,Clothing,Agent_Eve,Pending,4.3,2,No,Low
+226,COMP-0226,7/7/2024,July,2024,Q3,Customer Service,In-Store,East,Sports Equipment,Agent_Henry,Resolved,1.1,4,Yes,Medium
+227,COMP-0227,10/2/2024,October,2024,Q4,Damaged Package,In-Store,North,Beauty Products,Agent_Frank,Escalated,7.8,2,No,Low
+228,COMP-0228,2/9/2024,February,2024,Q1,Late Delivery,Phone,Central,Food & Beverage,Agent_Carol,Resolved,4.2,5,Yes,Low
+229,COMP-0229,6/16/2024,June,2024,Q2,Damaged Package,Social Media,North,Beauty Products,Agent_Alice,Resolved,3.6,4,Yes,Low
+230,COMP-0230,8/20/2024,August,2024,Q3,Delivery Issue,Live Chat,North,Sports Equipment,Agent_Eve,Resolved,3,4,Yes,Medium
+231,COMP-0231,1/2/2024,January,2024,Q1,Wrong Item,Email,Central,Electronics,Agent_Bob,Pending,2.2,3,No,Medium
+232,COMP-0232,8/29/2024,August,2024,Q3,Delivery Issue,Social Media,East,Sports Equipment,Agent_Henry,Resolved,4,4,Yes,Low
+233,COMP-0233,7/12/2024,July,2024,Q3,Product Defect,Live Chat,North,Food & Beverage,Agent_Grace,Pending,5.3,2,No,Low
+234,COMP-0234,9/27/2024,September,2024,Q3,Delivery Issue,Live Chat,West,Sports Equipment,Agent_Grace,Closed,3.5,4,Yes,Low
+235,COMP-0235,4/27/2024,April,2024,Q2,Delivery Issue,Email,North,Sports Equipment,Agent_Alice,Resolved,1.7,5,Yes,Medium
+236,COMP-0236,5/3/2024,May,2024,Q2,Delivery Issue,Email,South,Electronics,Agent_Grace,Resolved,0.7,5,Yes,High
+237,COMP-0237,8/12/2024,August,2024,Q3,Delivery Issue,In-Store,East,Home Appliances,Agent_Frank,Resolved,4.4,1,No,Low
+238,COMP-0238,10/22/2024,October,2024,Q4,Customer Service,Phone,Central,Home Appliances,Agent_Grace,Pending,3.6,3,No,Low
+239,COMP-0239,6/2/2024,June,2024,Q2,Product Defect,Phone,West,Beauty Products,Agent_Alice,Pending,5,4,Yes,Low
+240,COMP-0240,6/25/2024,June,2024,Q2,Late Delivery,Social Media,West,Food & Beverage,Agent_Eve,Pending,5.9,1,No,Low
+241,COMP-0241,7/11/2024,July,2024,Q3,Delivery Issue,Phone,West,Electronics,Agent_Grace,Resolved,1.6,4,Yes,Medium
+242,COMP-0242,8/1/2024,August,2024,Q3,Billing Error,Email,West,Toys,Agent_Bob,Resolved,1.6,4,Yes,Medium
+243,COMP-0243,10/1/2024,October,2024,Q4,Wrong Item,In-Store,North,Clothing,Agent_David,Resolved,1.7,5,Yes,Medium
+244,COMP-0244,10/27/2024,October,2024,Q4,Wrong Item,Live Chat,East,Electronics,Agent_David,Pending,4.4,5,Yes,Low
+245,COMP-0245,4/7/2024,April,2024,Q2,Refund Problem,Phone,Central,Home Appliances,Agent_Grace,Resolved,5,3,No,Low
+246,COMP-0246,5/2/2024,May,2024,Q2,Billing Error,Live Chat,East,Books,Agent_Frank,Escalated,5.9,2,No,Low
+247,COMP-0247,9/19/2024,September,2024,Q3,Late Delivery,Live Chat,South,Toys,Agent_Frank,Resolved,4.1,4,Yes,Low
+248,COMP-0248,7/30/2024,July,2024,Q3,Delivery Issue,In-Store,Central,Sports Equipment,Agent_Eve,Escalated,7.7,1,No,Low
+249,COMP-0249,3/19/2024,March,2024,Q1,Delivery Issue,In-Store,East,Books,Agent_Henry,Resolved,3.1,2,No,Low
+250,COMP-0250,11/24/2024,November,2024,Q4,Wrong Item,Phone,Central,Beauty Products,Agent_Carol,Resolved,3.8,3,No,Low
+251,COMP-0251,10/4/2024,October,2024,Q4,Refund Problem,Email,North,Electronics,Agent_Grace,Closed,2.6,5,Yes,Medium
+252,COMP-0252,3/11/2024,March,2024,Q1,Damaged Package,In-Store,West,Toys,Agent_Alice,Resolved,3.7,1,No,Low
+253,COMP-0253,11/12/2024,November,2024,Q4,Customer Service,Email,North,Sports Equipment,Agent_Alice,Closed,3.7,4,Yes,Low
+254,COMP-0254,1/9/2024,January,2024,Q1,Billing Error,Social Media,South,Clothing,Agent_Bob,Resolved,4.9,1,No,Low
+255,COMP-0255,9/25/2024,September,2024,Q3,Delivery Issue,Live Chat,West,Clothing,Agent_Frank,Resolved,2.9,5,Yes,Medium
+256,COMP-0256,7/26/2024,July,2024,Q3,Billing Error,Email,North,Clothing,Agent_Grace,Resolved,3.6,3,No,Low
+257,COMP-0257,7/13/2024,July,2024,Q3,Product Defect,Email,West,Sports Equipment,Agent_Frank,Resolved,3.4,4,Yes,Low
+258,COMP-0258,10/16/2024,October,2024,Q4,Refund Problem,Phone,South,Beauty Products,Agent_Eve,Closed,3.7,5,Yes,Low
+259,COMP-0259,1/24/2024,January,2024,Q1,Late Delivery,Email,South,Toys,Agent_Alice,Pending,3.4,4,Yes,Low
+260,COMP-0260,4/16/2024,April,2024,Q2,Customer Service,Email,East,Food & Beverage,Agent_David,Escalated,7.6,1,No,Low
+261,COMP-0261,10/17/2024,October,2024,Q4,Damaged Package,Phone,North,Toys,Agent_Alice,Resolved,4.5,3,No,Low
+262,COMP-0262,2/20/2024,February,2024,Q1,Billing Error,In-Store,West,Toys,Agent_Alice,Escalated,5.7,2,No,Low
+263,COMP-0263,11/20/2024,November,2024,Q4,Product Defect,Social Media,West,Food & Beverage,Agent_Grace,Closed,2.5,3,No,Medium
+264,COMP-0264,2/13/2024,February,2024,Q1,Wrong Item,Live Chat,South,Sports Equipment,Agent_Carol,Resolved,1.6,4,Yes,Medium
+265,COMP-0265,7/18/2024,July,2024,Q3,Product Defect,Live Chat,East,Clothing,Agent_Carol,Resolved,0.5,4,Yes,High
+266,COMP-0266,2/14/2024,February,2024,Q1,Delivery Issue,Email,North,Toys,Agent_Bob,Resolved,3,3,No,Medium
+267,COMP-0267,11/1/2024,November,2024,Q4,Customer Service,Social Media,North,Home Appliances,Agent_Carol,Resolved,2.2,3,No,Medium
+268,COMP-0268,12/16/2024,December,2024,Q4,Product Defect,Email,South,Sports Equipment,Agent_Eve,Resolved,1.9,5,Yes,Medium
+269,COMP-0269,8/3/2024,August,2024,Q3,Product Defect,Social Media,Central,Home Appliances,Agent_Henry,Escalated,5.8,3,No,Low
+270,COMP-0270,2/24/2024,February,2024,Q1,Delivery Issue,Social Media,East,Beauty Products,Agent_Frank,Resolved,2.3,5,Yes,Medium
+271,COMP-0271,8/8/2024,August,2024,Q3,Damaged Package,Live Chat,Central,Home Appliances,Agent_Henry,Escalated,8.9,1,No,Low
+272,COMP-0272,6/9/2024,June,2024,Q2,Delivery Issue,Social Media,Central,Home Appliances,Agent_Frank,Resolved,1.9,5,Yes,Medium
+273,COMP-0273,7/11/2024,July,2024,Q3,Product Defect,Phone,Central,Food & Beverage,Agent_Alice,Escalated,5.8,3,No,Low
+274,COMP-0274,8/24/2024,August,2024,Q3,Late Delivery,Email,West,Beauty Products,Agent_Carol,Resolved,4.1,5,Yes,Low
+275,COMP-0275,11/20/2024,November,2024,Q4,Product Defect,Social Media,North,Beauty Products,Agent_Henry,Resolved,1.2,5,Yes,Medium
+276,COMP-0276,10/25/2024,October,2024,Q4,Product Defect,In-Store,North,Toys,Agent_Bob,Resolved,4.6,4,Yes,Low
+277,COMP-0277,2/25/2024,February,2024,Q1,Wrong Item,Email,Central,Sports Equipment,Agent_Frank,Pending,3.8,4,Yes,Low
+278,COMP-0278,8/8/2024,August,2024,Q3,Delivery Issue,In-Store,Central,Home Appliances,Agent_Henry,Resolved,1.5,5,Yes,Medium
+279,COMP-0279,7/10/2024,July,2024,Q3,Product Defect,Live Chat,North,Beauty Products,Agent_Bob,Escalated,6.9,2,No,Low
+280,COMP-0280,5/31/2024,May,2024,Q2,Product Defect,Phone,East,Books,Agent_Frank,Closed,1.3,5,Yes,Medium
+281,COMP-0281,8/21/2024,August,2024,Q3,Wrong Item,Social Media,East,Clothing,Agent_Eve,Resolved,2.1,1,No,Medium
+282,COMP-0282,1/23/2024,January,2024,Q1,Damaged Package,Phone,South,Food & Beverage,Agent_Carol,Resolved,4.3,4,Yes,Low
+283,COMP-0283,6/18/2024,June,2024,Q2,Billing Error,Phone,South,Sports Equipment,Agent_Grace,Closed,1.7,3,No,Medium
+284,COMP-0284,1/15/2024,January,2024,Q1,Wrong Item,Email,South,Home Appliances,Agent_Eve,Escalated,6.2,1,No,Low
+285,COMP-0285,12/26/2024,December,2024,Q4,Damaged Package,Phone,East,Toys,Agent_David,Resolved,1,5,Yes,High
+286,COMP-0286,8/22/2024,August,2024,Q3,Delivery Issue,Live Chat,Central,Sports Equipment,Agent_Grace,Pending,4.4,5,Yes,Low
+287,COMP-0287,10/27/2024,October,2024,Q4,Delivery Issue,Live Chat,Central,Clothing,Agent_Carol,Resolved,2.6,2,No,Medium
+288,COMP-0288,6/9/2024,June,2024,Q2,Delivery Issue,In-Store,West,Sports Equipment,Agent_Carol,Resolved,1.3,5,Yes,Medium
+289,COMP-0289,10/21/2024,October,2024,Q4,Product Defect,Phone,Central,Food & Beverage,Agent_Henry,Resolved,3.4,4,Yes,Low
+290,COMP-0290,5/27/2024,May,2024,Q2,Delivery Issue,Live Chat,North,Beauty Products,Agent_Carol,Resolved,2.5,1,No,Medium
+291,COMP-0291,4/9/2024,April,2024,Q2,Damaged Package,Social Media,West,Beauty Products,Agent_Henry,Closed,2.5,3,No,Medium
+292,COMP-0292,3/26/2024,March,2024,Q1,Delivery Issue,Live Chat,South,Books,Agent_Carol,Resolved,3.9,3,No,Low
+293,COMP-0293,8/22/2024,August,2024,Q3,Billing Error,In-Store,North,Books,Agent_Frank,Escalated,6.5,2,No,Low
+294,COMP-0294,10/4/2024,October,2024,Q4,Damaged Package,Social Media,North,Home Appliances,Agent_Eve,Resolved,3.7,4,Yes,Low
+295,COMP-0295,1/17/2024,January,2024,Q1,Billing Error,Email,South,Home Appliances,Agent_Frank,Resolved,4.2,3,No,Low
+296,COMP-0296,12/29/2024,December,2024,Q4,Customer Service,Phone,North,Toys,Agent_Eve,Resolved,3.3,4,Yes,Low
+297,COMP-0297,11/1/2024,November,2024,Q4,Billing Error,Live Chat,Central,Clothing,Agent_Carol,Resolved,3.7,3,No,Low
+298,COMP-0298,7/29/2024,July,2024,Q3,Late Delivery,Phone,South,Food & Beverage,Agent_Frank,Closed,3.6,2,No,Low
+299,COMP-0299,5/6/2024,May,2024,Q2,Wrong Item,Live Chat,West,Sports Equipment,Agent_Henry,Pending,4.4,4,Yes,Low
+300,COMP-0300,2/8/2024,February,2024,Q1,Customer Service,Live Chat,East,Beauty Products,Agent_Henry,Escalated,4.5,2,No,Low
+301,COMP-0301,6/16/2024,June,2024,Q2,Customer Service,Social Media,East,Clothing,Agent_Grace,Escalated,8.2,1,No,Low
+302,COMP-0302,4/21/2024,April,2024,Q2,Refund Problem,Live Chat,East,Food & Beverage,Agent_Henry,Escalated,6.5,1,No,Low
+303,COMP-0303,6/24/2024,June,2024,Q2,Late Delivery,Social Media,North,Clothing,Agent_Carol,Escalated,4.2,2,No,Low
+304,COMP-0304,8/13/2024,August,2024,Q3,Billing Error,Phone,East,Food & Beverage,Agent_Eve,Closed,2.3,5,Yes,Medium
+305,COMP-0305,2/17/2024,February,2024,Q1,Customer Service,Phone,North,Sports Equipment,Agent_Eve,Resolved,2.2,5,Yes,Medium
+306,COMP-0306,12/24/2024,December,2024,Q4,Wrong Item,Phone,West,Clothing,Agent_Carol,Resolved,0.9,4,Yes,High
+307,COMP-0307,10/30/2024,October,2024,Q4,Delivery Issue,Email,West,Food & Beverage,Agent_Henry,Pending,2,4,Yes,Medium
+308,COMP-0308,2/6/2024,February,2024,Q1,Delivery Issue,Live Chat,East,Food & Beverage,Agent_Grace,Resolved,4.1,2,No,Low
+309,COMP-0309,3/9/2024,March,2024,Q1,Customer Service,In-Store,South,Beauty Products,Agent_Frank,Pending,2.3,4,Yes,Medium
+310,COMP-0310,4/19/2024,April,2024,Q2,Customer Service,Phone,North,Clothing,Agent_Carol,Resolved,2.4,4,Yes,Medium
+311,COMP-0311,3/4/2024,March,2024,Q1,Customer Service,Phone,South,Books,Agent_Bob,Resolved,4.8,3,No,Low
+312,COMP-0312,5/7/2024,May,2024,Q2,Billing Error,Email,East,Home Appliances,Agent_David,Pending,5,4,Yes,Low
+313,COMP-0313,7/19/2024,July,2024,Q3,Product Defect,Social Media,West,Clothing,Agent_David,Resolved,4.5,5,Yes,Low
+314,COMP-0314,9/12/2024,September,2024,Q3,Customer Service,Live Chat,East,Food & Beverage,Agent_Grace,Resolved,4.5,1,No,Low
+315,COMP-0315,10/18/2024,October,2024,Q4,Product Defect,Email,North,Clothing,Agent_Alice,Resolved,1.3,5,Yes,Medium
+316,COMP-0316,5/14/2024,May,2024,Q2,Delivery Issue,Live Chat,Central,Sports Equipment,Agent_Grace,Closed,3.8,3,No,Low
+317,COMP-0317,12/25/2024,December,2024,Q4,Product Defect,Email,East,Clothing,Agent_David,Pending,4.7,2,No,Low
+318,COMP-0318,3/20/2024,March,2024,Q1,Billing Error,Email,East,Sports Equipment,Agent_David,Resolved,3.4,5,Yes,Low
+319,COMP-0319,1/30/2024,January,2024,Q1,Delivery Issue,Email,East,Food & Beverage,Agent_Bob,Closed,1.3,4,Yes,Medium
+320,COMP-0320,1/7/2024,January,2024,Q1,Wrong Item,In-Store,Central,Books,Agent_Carol,Pending,2.8,5,Yes,Medium
+321,COMP-0321,7/9/2024,July,2024,Q3,Delivery Issue,Email,East,Sports Equipment,Agent_Eve,Escalated,5.3,3,No,Low
+322,COMP-0322,9/25/2024,September,2024,Q3,Delivery Issue,Social Media,Central,Toys,Agent_Alice,Pending,4.9,1,No,Low
+323,COMP-0323,9/12/2024,September,2024,Q3,Damaged Package,In-Store,North,Home Appliances,Agent_Alice,Resolved,1.2,5,Yes,Medium
+324,COMP-0324,1/23/2024,January,2024,Q1,Damaged Package,Phone,South,Electronics,Agent_Grace,Resolved,0.7,4,Yes,High
+325,COMP-0325,4/24/2024,April,2024,Q2,Product Defect,Email,Central,Toys,Agent_Bob,Resolved,3.7,3,No,Low
+326,COMP-0326,9/14/2024,September,2024,Q3,Customer Service,Email,West,Clothing,Agent_Henry,Resolved,1.5,5,Yes,Medium
+327,COMP-0327,5/24/2024,May,2024,Q2,Wrong Item,Live Chat,South,Books,Agent_Eve,Resolved,0.9,5,Yes,High
+328,COMP-0328,11/14/2024,November,2024,Q4,Delivery Issue,Phone,Central,Home Appliances,Agent_Carol,Resolved,4.9,5,Yes,Low
+329,COMP-0329,1/4/2024,January,2024,Q1,Late Delivery,Email,East,Electronics,Agent_Grace,Resolved,2.9,4,Yes,Medium
+330,COMP-0330,6/6/2024,June,2024,Q2,Delivery Issue,Email,South,Books,Agent_Bob,Resolved,1.6,5,Yes,Medium
+331,COMP-0331,1/23/2024,January,2024,Q1,Late Delivery,Live Chat,West,Clothing,Agent_Bob,Escalated,6.6,2,No,Low
+332,COMP-0332,9/15/2024,September,2024,Q3,Delivery Issue,Social Media,South,Home Appliances,Agent_Eve,Escalated,4.4,2,No,Low
+333,COMP-0333,5/13/2024,May,2024,Q2,Damaged Package,Live Chat,East,Beauty Products,Agent_Eve,Closed,2.2,5,Yes,Medium
+334,COMP-0334,4/29/2024,April,2024,Q2,Delivery Issue,Phone,North,Food & Beverage,Agent_Henry,Resolved,4,4,Yes,Low
+335,COMP-0335,8/26/2024,August,2024,Q3,Product Defect,Social Media,East,Beauty Products,Agent_Eve,Resolved,2.1,4,Yes,Medium
+336,COMP-0336,3/2/2024,March,2024,Q1,Delivery Issue,In-Store,North,Home Appliances,Agent_Frank,Escalated,5.5,2,No,Low
+337,COMP-0337,3/16/2024,March,2024,Q1,Delivery Issue,Live Chat,East,Food & Beverage,Agent_Alice,Resolved,2.1,4,Yes,Medium
+338,COMP-0338,7/26/2024,July,2024,Q3,Damaged Package,Email,South,Clothing,Agent_Alice,Pending,4.8,1,No,Low
+339,COMP-0339,2/1/2024,February,2024,Q1,Damaged Package,Live Chat,North,Books,Agent_Bob,Closed,1.4,5,Yes,Medium
+340,COMP-0340,1/12/2024,January,2024,Q1,Refund Problem,Email,East,Clothing,Agent_Alice,Resolved,3.4,5,Yes,Low
+341,COMP-0341,8/24/2024,August,2024,Q3,Delivery Issue,Social Media,North,Sports Equipment,Agent_Grace,Closed,2.3,4,Yes,Medium
+342,COMP-0342,3/29/2024,March,2024,Q1,Product Defect,Phone,North,Home Appliances,Agent_Eve,Closed,1.8,3,No,Medium
+343,COMP-0343,9/12/2024,September,2024,Q3,Product Defect,Phone,West,Home Appliances,Agent_David,Pending,2.3,3,No,Medium
+344,COMP-0344,11/18/2024,November,2024,Q4,Refund Problem,Live Chat,West,Beauty Products,Agent_Frank,Resolved,0.6,4,Yes,High
+345,COMP-0345,10/16/2024,October,2024,Q4,Billing Error,Phone,North,Books,Agent_Alice,Resolved,1.3,4,Yes,Medium
+346,COMP-0346,8/29/2024,August,2024,Q3,Billing Error,Email,South,Home Appliances,Agent_Eve,Escalated,9,3,No,Low
+347,COMP-0347,9/30/2024,September,2024,Q3,Damaged Package,Phone,Central,Sports Equipment,Agent_Frank,Closed,1.2,5,Yes,Medium
+348,COMP-0348,3/29/2024,March,2024,Q1,Delivery Issue,In-Store,North,Toys,Agent_Carol,Pending,6,2,No,Low
+349,COMP-0349,10/15/2024,October,2024,Q4,Late Delivery,In-Store,East,Food & Beverage,Agent_Henry,Escalated,8.1,3,No,Low
+350,COMP-0350,1/20/2024,January,2024,Q1,Delivery Issue,Email,East,Home Appliances,Agent_Carol,Resolved,1.5,5,Yes,Medium
+351,COMP-0351,6/23/2024,June,2024,Q2,Wrong Item,Email,South,Food & Beverage,Agent_Bob,Closed,3.5,3,No,Low
+352,COMP-0352,9/26/2024,September,2024,Q3,Damaged Package,Social Media,Central,Clothing,Agent_Frank,Closed,2.1,5,Yes,Medium
+353,COMP-0353,6/3/2024,June,2024,Q2,Product Defect,Social Media,East,Food & Beverage,Agent_Frank,Closed,3.2,3,No,Low
+354,COMP-0354,4/24/2024,April,2024,Q2,Customer Service,Live Chat,South,Food & Beverage,Agent_Alice,Escalated,5.9,2,No,Low
+355,COMP-0355,12/25/2024,December,2024,Q4,Late Delivery,Email,South,Toys,Agent_David,Resolved,5,5,Yes,Low
+356,COMP-0356,11/23/2024,November,2024,Q4,Billing Error,Phone,East,Toys,Agent_Carol,Closed,1.4,4,Yes,Medium
+357,COMP-0357,11/21/2024,November,2024,Q4,Late Delivery,Live Chat,West,Electronics,Agent_Eve,Resolved,3.7,4,Yes,Low
+358,COMP-0358,4/17/2024,April,2024,Q2,Delivery Issue,Email,North,Sports Equipment,Agent_Henry,Resolved,1.7,4,Yes,Medium
+359,COMP-0359,8/2/2024,August,2024,Q3,Refund Problem,In-Store,West,Clothing,Agent_Henry,Escalated,6.5,1,No,Low
+360,COMP-0360,10/22/2024,October,2024,Q4,Customer Service,Email,East,Electronics,Agent_Frank,Pending,2.8,1,No,Medium
+361,COMP-0361,5/13/2024,May,2024,Q2,Refund Problem,Email,Central,Clothing,Agent_Frank,Resolved,1.3,4,Yes,Medium
+362,COMP-0362,10/31/2024,October,2024,Q4,Refund Problem,Phone,Central,Sports Equipment,Agent_Carol,Escalated,7.5,1,No,Low
+363,COMP-0363,1/28/2024,January,2024,Q1,Delivery Issue,In-Store,East,Books,Agent_Eve,Resolved,1.4,5,Yes,Medium
+364,COMP-0364,5/1/2024,May,2024,Q2,Delivery Issue,Email,East,Electronics,Agent_Grace,Resolved,3,3,No,Medium
+365,COMP-0365,2/14/2024,February,2024,Q1,Product Defect,Email,South,Food & Beverage,Agent_Eve,Pending,5,2,No,Low
+366,COMP-0366,2/11/2024,February,2024,Q1,Billing Error,Live Chat,North,Sports Equipment,Agent_Carol,Resolved,4,3,No,Low
+367,COMP-0367,7/8/2024,July,2024,Q3,Late Delivery,Social Media,East,Home Appliances,Agent_Eve,Resolved,2.5,3,No,Medium
+368,COMP-0368,10/15/2024,October,2024,Q4,Delivery Issue,Live Chat,Central,Sports Equipment,Agent_David,Escalated,7.3,1,No,Low
+369,COMP-0369,10/10/2024,October,2024,Q4,Delivery Issue,Social Media,Central,Home Appliances,Agent_Henry,Resolved,2.9,5,Yes,Medium
+370,COMP-0370,6/2/2024,June,2024,Q2,Delivery Issue,In-Store,Central,Food & Beverage,Agent_Bob,Closed,3.1,4,Yes,Low
+371,COMP-0371,8/17/2024,August,2024,Q3,Delivery Issue,Phone,North,Sports Equipment,Agent_Bob,Closed,3.9,5,Yes,Low
+372,COMP-0372,12/15/2024,December,2024,Q4,Billing Error,Live Chat,East,Clothing,Agent_Bob,Closed,2.9,5,Yes,Medium
+373,COMP-0373,7/17/2024,July,2024,Q3,Billing Error,Email,Central,Sports Equipment,Agent_Bob,Pending,6.3,2,No,Low
+374,COMP-0374,7/31/2024,July,2024,Q3,Delivery Issue,Email,North,Clothing,Agent_Eve,Pending,4.9,5,Yes,Low
+375,COMP-0375,10/1/2024,October,2024,Q4,Late Delivery,In-Store,Central,Beauty Products,Agent_Alice,Escalated,5.3,2,No,Low
+376,COMP-0376,3/29/2024,March,2024,Q1,Product Defect,Email,West,Toys,Agent_David,Resolved,3.2,4,Yes,Low
+377,COMP-0377,1/26/2024,January,2024,Q1,Wrong Item,Live Chat,East,Books,Agent_Henry,Closed,3.7,1,No,Low
+378,COMP-0378,12/22/2024,December,2024,Q4,Customer Service,Social Media,East,Books,Agent_Grace,Closed,1.7,3,No,Medium
+379,COMP-0379,11/5/2024,November,2024,Q4,Customer Service,Social Media,Central,Toys,Agent_Alice,Resolved,1.5,5,Yes,Medium
+380,COMP-0380,9/20/2024,September,2024,Q3,Wrong Item,In-Store,Central,Electronics,Agent_Carol,Resolved,3.7,3,No,Low
+381,COMP-0381,4/8/2024,April,2024,Q2,Damaged Package,Email,East,Home Appliances,Agent_Eve,Resolved,0.8,4,Yes,High
+382,COMP-0382,7/7/2024,July,2024,Q3,Damaged Package,Email,South,Toys,Agent_Henry,Resolved,3.4,2,No,Low
+383,COMP-0383,10/31/2024,October,2024,Q4,Billing Error,Live Chat,South,Books,Agent_Bob,Closed,2.4,4,Yes,Medium
+384,COMP-0384,5/25/2024,May,2024,Q2,Delivery Issue,Phone,South,Home Appliances,Agent_David,Resolved,4.3,4,Yes,Low
+385,COMP-0385,5/17/2024,May,2024,Q2,Customer Service,Email,West,Food & Beverage,Agent_Carol,Resolved,4.4,5,Yes,Low
+386,COMP-0386,11/3/2024,November,2024,Q4,Damaged Package,Live Chat,West,Sports Equipment,Agent_Frank,Resolved,3.2,5,Yes,Low
+387,COMP-0387,8/23/2024,August,2024,Q3,Product Defect,Social Media,Central,Clothing,Agent_Alice,Resolved,3.5,5,Yes,Low
+388,COMP-0388,9/18/2024,September,2024,Q3,Refund Problem,In-Store,Central,Books,Agent_Eve,Closed,3.5,4,Yes,Low
+389,COMP-0389,12/16/2024,December,2024,Q4,Delivery Issue,Live Chat,East,Books,Agent_David,Resolved,4.9,4,Yes,Low
+390,COMP-0390,3/17/2024,March,2024,Q1,Billing Error,In-Store,West,Toys,Agent_Carol,Resolved,0.8,5,Yes,High
+391,COMP-0391,1/14/2024,January,2024,Q1,Customer Service,Social Media,North,Home Appliances,Agent_Frank,Closed,1.8,3,No,Medium
+392,COMP-0392,4/23/2024,April,2024,Q2,Customer Service,Live Chat,Central,Books,Agent_Carol,Pending,4.4,5,Yes,Low
+393,COMP-0393,12/2/2024,December,2024,Q4,Damaged Package,Live Chat,Central,Food & Beverage,Agent_Frank,Resolved,0.9,4,Yes,High
+394,COMP-0394,12/1/2024,December,2024,Q4,Delivery Issue,Live Chat,East,Books,Agent_Eve,Resolved,3.8,3,No,Low
+395,COMP-0395,8/25/2024,August,2024,Q3,Damaged Package,In-Store,North,Beauty Products,Agent_David,Resolved,4.4,4,Yes,Low
+396,COMP-0396,9/13/2024,September,2024,Q3,Delivery Issue,Phone,South,Home Appliances,Agent_Frank,Pending,4.6,3,No,Low
+397,COMP-0397,7/28/2024,July,2024,Q3,Refund Problem,Phone,North,Beauty Products,Agent_Frank,Escalated,8.9,1,No,Low
+398,COMP-0398,11/19/2024,November,2024,Q4,Refund Problem,Phone,South,Food & Beverage,Agent_Henry,Resolved,0.8,5,Yes,High
+399,COMP-0399,2/15/2024,February,2024,Q1,Delivery Issue,Social Media,West,Electronics,Agent_Alice,Resolved,2.4,3,No,Medium
+400,COMP-0400,9/30/2024,September,2024,Q3,Delivery Issue,In-Store,South,Electronics,Agent_Alice,Resolved,0.6,4,Yes,High
+401,COMP-0401,11/16/2024,November,2024,Q4,Wrong Item,Email,West,Books,Agent_Carol,Resolved,4.4,3,No,Low
+402,COMP-0402,2/3/2024,February,2024,Q1,Damaged Package,In-Store,Central,Toys,Agent_Grace,Resolved,1.8,5,Yes,Medium
+403,COMP-0403,12/17/2024,December,2024,Q4,Refund Problem,Phone,South,Sports Equipment,Agent_Alice,Resolved,4.6,3,No,Low
+404,COMP-0404,4/26/2024,April,2024,Q2,Delivery Issue,In-Store,South,Clothing,Agent_Frank,Closed,1.6,1,No,Medium
+405,COMP-0405,12/30/2024,December,2024,Q4,Customer Service,In-Store,Central,Electronics,Agent_Alice,Resolved,4.4,3,No,Low
+406,COMP-0406,12/4/2024,December,2024,Q4,Delivery Issue,Social Media,West,Clothing,Agent_Eve,Escalated,4.2,1,No,Low
+407,COMP-0407,8/30/2024,August,2024,Q3,Wrong Item,Social Media,North,Books,Agent_Carol,Resolved,3.6,1,No,Low
+408,COMP-0408,8/2/2024,August,2024,Q3,Damaged Package,Email,North,Beauty Products,Agent_David,Resolved,3.7,2,No,Low
+409,COMP-0409,11/7/2024,November,2024,Q4,Delivery Issue,Social Media,East,Food & Beverage,Agent_Alice,Resolved,2.9,2,No,Medium
+410,COMP-0410,10/7/2024,October,2024,Q4,Billing Error,Email,North,Clothing,Agent_Bob,Resolved,4.7,3,No,Low
+411,COMP-0411,10/20/2024,October,2024,Q4,Customer Service,Email,East,Home Appliances,Agent_Henry,Resolved,0.9,5,Yes,High
+412,COMP-0412,5/31/2024,May,2024,Q2,Product Defect,Live Chat,East,Toys,Agent_Grace,Resolved,4.2,5,Yes,Low
+413,COMP-0413,2/29/2024,February,2024,Q1,Delivery Issue,Phone,East,Toys,Agent_Henry,Escalated,4.2,3,No,Low
+414,COMP-0414,11/14/2024,November,2024,Q4,Product Defect,Email,West,Sports Equipment,Agent_Henry,Pending,3.9,3,No,Low
+415,COMP-0415,5/19/2024,May,2024,Q2,Damaged Package,Phone,North,Food & Beverage,Agent_Alice,Pending,4.4,3,No,Low
+416,COMP-0416,3/22/2024,March,2024,Q1,Delivery Issue,Social Media,South,Sports Equipment,Agent_Frank,Closed,2.4,4,Yes,Medium
+417,COMP-0417,11/9/2024,November,2024,Q4,Delivery Issue,Phone,West,Beauty Products,Agent_Bob,Pending,6.2,3,No,Low
+418,COMP-0418,7/29/2024,July,2024,Q3,Billing Error,In-Store,Central,Home Appliances,Agent_Frank,Resolved,3.4,1,No,Low
+419,COMP-0419,9/22/2024,September,2024,Q3,Billing Error,Phone,West,Toys,Agent_Grace,Pending,2.5,4,Yes,Medium
+420,COMP-0420,3/17/2024,March,2024,Q1,Damaged Package,Phone,Central,Beauty Products,Agent_Henry,Pending,6.9,1,No,Low
+421,COMP-0421,3/25/2024,March,2024,Q1,Delivery Issue,Email,Central,Home Appliances,Agent_Grace,Resolved,1.6,5,Yes,Medium
+422,COMP-0422,7/25/2024,July,2024,Q3,Damaged Package,Email,West,Beauty Products,Agent_Frank,Resolved,2.5,4,Yes,Medium
+423,COMP-0423,3/1/2024,March,2024,Q1,Refund Problem,Email,Central,Electronics,Agent_Bob,Pending,2.1,3,No,Medium
+424,COMP-0424,11/5/2024,November,2024,Q4,Refund Problem,Social Media,East,Toys,Agent_Alice,Pending,6.5,2,No,Low
+425,COMP-0425,4/24/2024,April,2024,Q2,Damaged Package,Live Chat,West,Clothing,Agent_Bob,Resolved,4,4,Yes,Low
+426,COMP-0426,12/3/2024,December,2024,Q4,Delivery Issue,Live Chat,Central,Toys,Agent_Bob,Resolved,4.2,5,Yes,Low
+427,COMP-0427,1/24/2024,January,2024,Q1,Late Delivery,Social Media,North,Books,Agent_David,Resolved,4.2,4,Yes,Low
+428,COMP-0428,4/6/2024,April,2024,Q2,Delivery Issue,Phone,East,Clothing,Agent_Grace,Escalated,5.1,2,No,Low
+429,COMP-0429,1/24/2024,January,2024,Q1,Late Delivery,Social Media,West,Food & Beverage,Agent_Henry,Escalated,6.9,2,No,Low
+430,COMP-0430,1/3/2024,January,2024,Q1,Billing Error,Social Media,Central,Food & Beverage,Agent_Carol,Resolved,4.7,5,Yes,Low
+431,COMP-0431,3/6/2024,March,2024,Q1,Delivery Issue,Social Media,West,Home Appliances,Agent_Eve,Pending,5,3,No,Low
+432,COMP-0432,7/22/2024,July,2024,Q3,Refund Problem,Social Media,Central,Books,Agent_Frank,Closed,2.4,2,No,Medium
+433,COMP-0433,12/30/2024,December,2024,Q4,Wrong Item,Live Chat,East,Food & Beverage,Agent_Carol,Pending,3.1,2,No,Low
+434,COMP-0434,9/14/2024,September,2024,Q3,Billing Error,In-Store,West,Sports Equipment,Agent_Eve,Pending,5.6,2,No,Low
+435,COMP-0435,8/4/2024,August,2024,Q3,Damaged Package,Email,South,Books,Agent_Carol,Resolved,0.6,4,Yes,High
+436,COMP-0436,5/26/2024,May,2024,Q2,Customer Service,Phone,Central,Electronics,Agent_Frank,Resolved,0.8,5,Yes,High
+437,COMP-0437,8/19/2024,August,2024,Q3,Delivery Issue,In-Store,West,Home Appliances,Agent_Eve,Escalated,7.7,3,No,Low
+438,COMP-0438,12/20/2024,December,2024,Q4,Customer Service,Live Chat,Central,Electronics,Agent_Alice,Closed,2.2,5,Yes,Medium
+439,COMP-0439,5/8/2024,May,2024,Q2,Delivery Issue,Phone,East,Home Appliances,Agent_David,Escalated,8.3,1,No,Low
+440,COMP-0440,5/30/2024,May,2024,Q2,Billing Error,In-Store,North,Sports Equipment,Agent_Alice,Closed,1.2,5,Yes,Medium
+441,COMP-0441,8/7/2024,August,2024,Q3,Product Defect,Email,East,Beauty Products,Agent_Carol,Resolved,1.2,5,Yes,Medium
+442,COMP-0442,1/21/2024,January,2024,Q1,Delivery Issue,In-Store,East,Beauty Products,Agent_Frank,Resolved,0.7,5,Yes,High
+443,COMP-0443,2/7/2024,February,2024,Q1,Wrong Item,Email,Central,Food & Beverage,Agent_Grace,Resolved,1.5,4,Yes,Medium
+444,COMP-0444,10/5/2024,October,2024,Q4,Billing Error,Live Chat,East,Toys,Agent_Eve,Resolved,1.5,4,Yes,Medium
+445,COMP-0445,4/21/2024,April,2024,Q2,Refund Problem,Email,North,Toys,Agent_Henry,Pending,4.4,4,Yes,Low
+446,COMP-0446,5/3/2024,May,2024,Q2,Late Delivery,Live Chat,West,Clothing,Agent_Grace,Pending,5.1,3,No,Low
+447,COMP-0447,5/11/2024,May,2024,Q2,Billing Error,Live Chat,Central,Beauty Products,Agent_Henry,Resolved,4.6,5,Yes,Low
+448,COMP-0448,1/23/2024,January,2024,Q1,Product Defect,Email,South,Electronics,Agent_Bob,Pending,3.6,1,No,Low
+449,COMP-0449,4/17/2024,April,2024,Q2,Customer Service,Email,South,Sports Equipment,Agent_Bob,Escalated,8.3,1,No,Low
+450,COMP-0450,12/17/2024,December,2024,Q4,Delivery Issue,Email,South,Books,Agent_Bob,Resolved,2,1,No,Medium
+451,COMP-0451,10/21/2024,October,2024,Q4,Damaged Package,Social Media,West,Toys,Agent_Alice,Closed,2.2,3,No,Medium
+452,COMP-0452,7/18/2024,July,2024,Q3,Customer Service,In-Store,North,Clothing,Agent_Frank,Resolved,3.4,4,Yes,Low
+453,COMP-0453,9/14/2024,September,2024,Q3,Delivery Issue,Social Media,West,Sports Equipment,Agent_Alice,Escalated,5.5,1,No,Low
+454,COMP-0454,8/30/2024,August,2024,Q3,Delivery Issue,In-Store,East,Food & Beverage,Agent_Eve,Resolved,3.9,4,Yes,Low
+455,COMP-0455,12/12/2024,December,2024,Q4,Late Delivery,Email,Central,Food & Beverage,Agent_Bob,Closed,3.6,4,Yes,Low
+456,COMP-0456,1/22/2024,January,2024,Q1,Delivery Issue,Live Chat,South,Toys,Agent_David,Pending,4.7,5,Yes,Low
+457,COMP-0457,7/30/2024,July,2024,Q3,Late Delivery,In-Store,East,Home Appliances,Agent_Bob,Escalated,4.7,1,No,Low
+458,COMP-0458,4/2/2024,April,2024,Q2,Customer Service,In-Store,West,Clothing,Agent_Eve,Pending,2.3,4,Yes,Medium
+459,COMP-0459,12/9/2024,December,2024,Q4,Delivery Issue,Live Chat,East,Food & Beverage,Agent_David,Resolved,3.8,3,No,Low
+460,COMP-0460,2/21/2024,February,2024,Q1,Product Defect,Live Chat,Central,Books,Agent_Carol,Resolved,1.4,5,Yes,Medium
+461,COMP-0461,10/16/2024,October,2024,Q4,Billing Error,Live Chat,South,Home Appliances,Agent_Grace,Escalated,8.8,1,No,Low
+462,COMP-0462,5/21/2024,May,2024,Q2,Damaged Package,Social Media,West,Toys,Agent_Eve,Resolved,3.8,5,Yes,Low
+463,COMP-0463,9/6/2024,September,2024,Q3,Billing Error,Phone,Central,Home Appliances,Agent_Eve,Resolved,3.2,5,Yes,Low
+464,COMP-0464,11/16/2024,November,2024,Q4,Delivery Issue,Email,Central,Sports Equipment,Agent_David,Resolved,0.6,5,Yes,High
+465,COMP-0465,1/19/2024,January,2024,Q1,Billing Error,Phone,East,Sports Equipment,Agent_David,Resolved,5,3,No,Low
+466,COMP-0466,10/28/2024,October,2024,Q4,Wrong Item,Social Media,East,Electronics,Agent_David,Resolved,2.6,4,Yes,Medium
+467,COMP-0467,11/10/2024,November,2024,Q4,Customer Service,In-Store,Central,Food & Beverage,Agent_Henry,Escalated,4.7,1,No,Low
+468,COMP-0468,7/2/2024,July,2024,Q3,Delivery Issue,Phone,North,Home Appliances,Agent_Frank,Escalated,5.2,1,No,Low
+469,COMP-0469,7/17/2024,July,2024,Q3,Billing Error,Live Chat,North,Books,Agent_Eve,Resolved,0.7,5,Yes,High
+470,COMP-0470,10/23/2024,October,2024,Q4,Billing Error,Email,Central,Books,Agent_Grace,Resolved,3.4,3,No,Low
+471,COMP-0471,4/24/2024,April,2024,Q2,Billing Error,Social Media,Central,Electronics,Agent_Carol,Resolved,4.4,3,No,Low
+472,COMP-0472,8/13/2024,August,2024,Q3,Delivery Issue,Phone,South,Toys,Agent_Bob,Resolved,3.4,2,No,Low
+473,COMP-0473,12/4/2024,December,2024,Q4,Delivery Issue,Social Media,West,Home Appliances,Agent_Carol,Escalated,7.6,1,No,Low
+474,COMP-0474,11/27/2024,November,2024,Q4,Damaged Package,Phone,South,Electronics,Agent_Carol,Resolved,0.7,5,Yes,High
+475,COMP-0475,1/29/2024,January,2024,Q1,Delivery Issue,In-Store,North,Books,Agent_Bob,Closed,2.5,3,No,Medium
+476,COMP-0476,4/20/2024,April,2024,Q2,Billing Error,Social Media,Central,Food & Beverage,Agent_Carol,Closed,3.6,2,No,Low
+477,COMP-0477,11/15/2024,November,2024,Q4,Customer Service,Social Media,Central,Clothing,Agent_David,Resolved,3.8,3,No,Low
+478,COMP-0478,7/12/2024,July,2024,Q3,Product Defect,In-Store,West,Food & Beverage,Agent_Bob,Resolved,1.4,5,Yes,Medium
+479,COMP-0479,3/31/2024,March,2024,Q1,Billing Error,In-Store,North,Clothing,Agent_Henry,Pending,2.2,4,Yes,Medium
+480,COMP-0480,12/3/2024,December,2024,Q4,Delivery Issue,Social Media,Central,Sports Equipment,Agent_Frank,Pending,6.1,3,No,Low
+481,COMP-0481,1/23/2024,January,2024,Q1,Customer Service,Social Media,East,Clothing,Agent_Grace,Resolved,4.7,3,No,Low
+482,COMP-0482,3/9/2024,March,2024,Q1,Product Defect,In-Store,Central,Sports Equipment,Agent_Eve,Escalated,8.6,1,No,Low
+483,COMP-0483,4/6/2024,April,2024,Q2,Delivery Issue,In-Store,North,Sports Equipment,Agent_David,Pending,2,4,Yes,Medium
+484,COMP-0484,12/18/2024,December,2024,Q4,Damaged Package,In-Store,East,Books,Agent_Grace,Resolved,1,5,Yes,High
+485,COMP-0485,10/16/2024,October,2024,Q4,Product Defect,Social Media,Central,Beauty Products,Agent_Carol,Resolved,3.6,4,Yes,Low
+486,COMP-0486,7/8/2024,July,2024,Q3,Billing Error,Social Media,South,Clothing,Agent_David,Resolved,4.9,4,Yes,Low
+487,COMP-0487,8/16/2024,August,2024,Q3,Wrong Item,Live Chat,Central,Electronics,Agent_Carol,Closed,1.3,4,Yes,Medium
+488,COMP-0488,7/18/2024,July,2024,Q3,Refund Problem,In-Store,West,Clothing,Agent_Bob,Resolved,0.9,4,Yes,High
+489,COMP-0489,5/14/2024,May,2024,Q2,Delivery Issue,Social Media,Central,Books,Agent_Alice,Resolved,0.7,4,Yes,High
+490,COMP-0490,3/30/2024,March,2024,Q1,Customer Service,In-Store,East,Home Appliances,Agent_Alice,Resolved,1.4,5,Yes,Medium
+491,COMP-0491,11/2/2024,November,2024,Q4,Billing Error,Live Chat,South,Electronics,Agent_Carol,Pending,5.1,2,No,Low
+492,COMP-0492,2/14/2024,February,2024,Q1,Refund Problem,In-Store,South,Electronics,Agent_Bob,Escalated,5.8,1,No,Low
+493,COMP-0493,2/16/2024,February,2024,Q1,Billing Error,Live Chat,East,Home Appliances,Agent_David,Pending,4.8,4,Yes,Low
+494,COMP-0494,8/20/2024,August,2024,Q3,Late Delivery,Email,Central,Clothing,Agent_Eve,Pending,3.3,3,No,Low
+495,COMP-0495,6/23/2024,June,2024,Q2,Late Delivery,In-Store,East,Beauty Products,Agent_Grace,Escalated,8.8,3,No,Low
+496,COMP-0496,10/15/2024,October,2024,Q4,Billing Error,Social Media,Central,Electronics,Agent_Henry,Resolved,2,4,Yes,Medium
+497,COMP-0497,2/29/2024,February,2024,Q1,Product Defect,Phone,East,Sports Equipment,Agent_Frank,Resolved,4,2,No,Low
+498,COMP-0498,9/21/2024,September,2024,Q3,Billing Error,Social Media,East,Clothing,Agent_Carol,Pending,3.3,3,No,Low
+499,COMP-0499,8/31/2024,August,2024,Q3,Product Defect,Phone,West,Home Appliances,Agent_David,Resolved,3.1,2,No,Low
+500,COMP-0500,5/3/2024,May,2024,Q2,Damaged Package,In-Store,East,Food & Beverage,Agent_Bob,Resolved,1.4,4,Yes,Medium
