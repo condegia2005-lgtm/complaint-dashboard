@@ -60,6 +60,7 @@ import { Badge, Card, DataNeeded, GroupTable, H, Kpi } from "@/components/dashbo
 import { TrendSummary } from "@/components/dashboard/TrendSummary";
 import { AIRecommendations } from "@/components/dashboard/AIRecommendations";
 import { DataManager } from "@/components/dashboard/DataManager";
+import { ProblemSolutions } from "@/components/dashboard/ProblemSolutions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -1030,6 +1031,7 @@ function App() {
     return (
       <div className="space-y-4">
         <AIRecommendations rows={rows} filters={filterText} />
+        <ProblemSolutions rows={rows} filters={filterText} />
         <div className="grid gap-4 lg:grid-cols-5">
           <Card
             title="Priority actions from deterministic rules"

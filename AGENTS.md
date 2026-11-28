@@ -33,3 +33,4 @@ use the editor.
 
 - Core analytics live in src/lib/analytics.ts; flexible source profiling, automatic/manual column mapping, and partial-schema parsing live in src/lib/data-intake.ts. UI modules are in src/routes/index.tsx and src/components/dashboard/. Keep recharts on v2 because the shadcn chart component breaks on v3.
 - AI trend summary runs in a server function (src/lib/trend.functions.ts) via @lovable.dev/ai-gateway; the client sends only aggregated stats, never raw rows, to keep payloads small.
+- Problem solutions use a shared validated structured-output contract in src/lib/ai-solutions.ts and a separate on-demand server function; this keeps alternative actions and trade-offs consistent without sending raw rows.

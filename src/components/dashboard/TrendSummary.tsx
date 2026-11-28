@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { summarizeTrend } from "@/lib/trend.functions";
 import { aggregatedSummary, summarySignature } from "@/lib/summary";
 import type { R } from "@/lib/analytics";
+import { Button } from "@/components/ui/button";
 
 export function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) {
   const fn = useServerFn(summarizeTrend);
@@ -50,15 +51,17 @@ export function TrendSummary({ rows, filters }: { rows: R[]; filters: string }) 
         <span className="rounded-lg bg-secondary/15 p-2 text-secondary">
           <Sparkles size={15} />
         </span>
-        <h3 className="mr-auto font-display text-base font-semibold">Tóm tắt xu hướng (AI)</h3>
-        <button
+        <h3 className="mr-auto font-display text-base font-semibold">Tóm tắt xu hướng · Claude</h3>
+        <Button
+          variant="outline"
+          size="sm"
           onClick={run}
           disabled={state.loading || !rows.length}
           className="field inline-flex items-center gap-1.5 text-xs disabled:opacity-50"
         >
           <RefreshCw size={12} className={state.loading ? "animate-spin" : ""} />
           Làm mới
-        </button>
+        </Button>
       </div>
       <p className="eyebrow mb-4 mt-2">
         {filters || "Toàn bộ dữ liệu"} · {rows.length} khiếu nại
