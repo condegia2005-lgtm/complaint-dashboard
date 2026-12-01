@@ -6,6 +6,7 @@ import {
   FileSpreadsheet,
   LoaderCircle,
   RotateCcw,
+  Sparkles,
   UploadCloud,
   X,
 } from "lucide-react";
@@ -28,6 +29,7 @@ type Props = {
   onPending: (pending: PendingImport) => void;
   onConfirm: () => void;
   onCancel: () => void;
+  onSample: () => void;
 };
 
 function PreviewTable({ rows, columns }: { rows: Row[]; columns: string[] }) {
@@ -154,6 +156,7 @@ export function DataManager(props: Props) {
     onPending,
     onConfirm,
     onCancel,
+    onSample,
   } = props;
   const [dragging, setDragging] = useState(false);
   const inputId = useId();
@@ -403,11 +406,24 @@ export function DataManager(props: Props) {
           </Card>
         </>
       ) : (
-        <Card title="No active dataset">
+        <Card
+          title="No active dataset"
+          description="Every analytics module stays empty until a file is confirmed here."
+        >
           <p className="text-sm text-muted-foreground">
-            Upload a file above to start. The original dataset remains untouched until you confirm
-            an import.
+            Upload a CSV or Excel file above, check the automatic column mapping, then confirm the
+            import. Nothing is calculated or displayed before that.
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <label htmlFor={inputId} className="btn-primary cursor-pointer">
+              <FileSpreadsheet size={14} />
+              Choose file
+            </label>
+            <button className="btn-secondary" onClick={onSample} disabled={processing}>
+              <Sparkles size={14} />
+              Use the bundled 500-row sample
+            </button>
+          </div>
         </Card>
       )}
       {pending && currentProfile && (

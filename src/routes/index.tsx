@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -85,6 +85,7 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
+  { label: "Data Management", icon: Database, caption: "Import, map and validate source data" },
   { label: "Overview", icon: LayoutDashboard, caption: "Enterprise command center" },
   {
     label: "Complaint Intelligence",
@@ -98,8 +99,17 @@ const NAV = [
   },
   { label: "Response Performance", icon: Gauge, caption: "Speed, efficiency and outcomes" },
   { label: "AI Recommendations", icon: Sparkles, caption: "Evidence-grounded retention actions" },
-  { label: "Data Management", icon: Database, caption: "Import, map and validate source data" },
 ] as const;
+
+// Data Management is the landing module: every other module stays empty until a file is imported.
+const PAGE = {
+  data: 0,
+  overview: 1,
+  intelligence: 2,
+  customers: 3,
+  response: 4,
+  ai: 5,
+} as const;
 
 const FILTERS = [
   ["reg", "Region"],
@@ -136,56 +146,34 @@ const statusTone = (status: string) => {
   return "text-primary";
 };
 
-function LoadingScreen() {
+function NoDataYet({ onImport }: { onImport: () => void }) {
   return (
-    <div className="space-y-4" aria-label="Loading complaint analytics">
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        {[0, 1, 2, 3].map((item) => (
-          <div key={item} className="panel h-36 animate-pulse bg-muted/35" />
-        ))}
+    <Card title="No dataset loaded" description="Analytics stay empty until a file is imported.">
+      <div className="flex flex-wrap items-center gap-4">
+        <p className="mr-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
+          Upload a CSV or Excel file, confirm the column mapping, and every module fills in from
+          your own data. Nothing is calculated or shown before that.
+        </p>
+        <button className="btn-primary" onClick={onImport}>
+          <Upload size={14} />
+          Open Data Management
+        </button>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="panel h-80 animate-pulse bg-muted/30" />
-        <div className="panel h-80 animate-pulse bg-muted/30" />
-      </div>
-    </div>
+    </Card>
   );
 }
 
-function App() {
-  const [page, setPage] = useState(0);
+export function App() {
+  const [page, setPage] = useState<number>(PAGE.data);
   const [raw, setRaw] = useState<Row[]>([]);
   const [mapping, setMapping] = useState<Mapping>(emptyMapping());
-  const [sourceName, setSourceName] = useState("complaints.csv");
+  const [sourceName, setSourceName] = useState("");
   const [pending, setPending] = useState<PendingImport | null>(null);
   const [filt, setFilt] = useState<Record<string, string>>({});
-  const [err, setErr] = useState("");
   const [importError, setImportError] = useState("");
-  const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const globalFileRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let mounted = true;
-    load("/complaints.csv")
-      .then((rows) => {
-        if (!mounted) return;
-        const profile = profileRows(rows);
-        setRaw(rows);
-        setMapping(suggestMapping(profile.columns.map((column) => column.name)));
-        setSourceName("complaints.csv · bundled 500-row dataset");
-      })
-      .catch(
-        () =>
-          mounted &&
-          setErr("Could not load the bundled complaints.csv. Import a file in Data Management."),
-      )
-      .finally(() => mounted && setLoading(false));
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const parsed = useMemo(() => parseFlexibleRows(raw, mapping), [raw, mapping]);
   const currentProfile = useMemo(() => (raw.length ? profileRows(raw) : null), [raw]);
@@ -247,13 +235,32 @@ function App() {
         profile,
         mapping: suggestMapping(profile.columns.map((column) => column.name)),
       });
-      setPage(5);
+      setPage(PAGE.data);
     } catch (error) {
       setImportError(
         error instanceof Error
           ? `Could not read ${file.name}: ${error.message}`
           : `Could not read ${file.name}. Check that it is a valid CSV or Excel file.`,
       );
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  const loadSample = async () => {
+    setProcessing(true);
+    setImportError("");
+    try {
+      const rows = await load("/complaints.csv");
+      const profile = profileRows(rows);
+      setPending({
+        name: "complaints.csv · bundled 500-row sample",
+        rows,
+        profile,
+        mapping: suggestMapping(profile.columns.map((column) => column.name)),
+      });
+    } catch {
+      setImportError("Could not open the bundled sample dataset. Import your own file instead.");
     } finally {
       setProcessing(false);
     }
@@ -267,8 +274,7 @@ function App() {
     setFilt({});
     setPending(null);
     setImportError("");
-    setErr("");
-    setPage(0);
+    setPage(PAGE.overview);
   };
 
   const dataManager = (
@@ -279,27 +285,28 @@ function App() {
       currentMapping={mapping}
       quality={parsed.q}
       pending={pending}
-      processing={processing || loading}
-      error={importError || err}
+      processing={processing}
+      error={importError}
       onFile={handleFile}
       onPending={setPending}
       onConfirm={confirmImport}
       onCancel={() => setPending(null)}
+      onSample={loadSample}
     />
   );
 
   const body = () => {
-    if (page === 5) return dataManager;
-    if (loading) return <LoadingScreen />;
+    if (page === PAGE.data) return dataManager;
+    if (!raw.length) return <NoDataYet onImport={() => setPage(PAGE.data)} />;
     if (!all.length) {
       return (
         <Card title="No usable records">
           <div className="flex flex-wrap items-center gap-4">
             <p className="mr-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {err ||
-                "The active file has no valid rows or no analytical fields mapped. Your data has not been replaced silently."}
+              The active file has no valid rows or no analytical fields mapped. Your data has not
+              been replaced silently.
             </p>
-            <button className="btn-primary" onClick={() => setPage(5)}>
+            <button className="btn-primary" onClick={() => setPage(PAGE.data)}>
               <Upload size={14} />
               Open Data Management
             </button>
@@ -325,7 +332,7 @@ function App() {
       );
     }
 
-    if (page === 0) {
+    if (page === PAGE.overview) {
       const statuses = has("status")
         ? grp(
             rows.filter((row) => row.status),
@@ -533,7 +540,7 @@ function App() {
       );
     }
 
-    if (page === 1) {
+    if (page === PAGE.intelligence) {
       const types = grp(
         rows.filter((row) => row.type),
         (row) => row.type,
@@ -691,7 +698,7 @@ function App() {
       );
     }
 
-    if (page === 2) {
+    if (page === PAGE.customers) {
       const scoreDistribution = [1, 2, 3, 4, 5].map((score) => ({
         k: String(score),
         n: rows.filter((row) => row.score === score).length,
@@ -893,7 +900,7 @@ function App() {
       );
     }
 
-    if (page === 3) {
+    if (page === PAGE.response) {
       const escalated = rows.filter((row) => row.status.toLowerCase() === "escalated");
       const lowEfficiency = rows.filter((row) => row.eff.toLowerCase() === "low");
       return (
@@ -1166,12 +1173,19 @@ function App() {
           })}
         </nav>
         <div className="mt-auto rounded-xl border border-sidebar-border bg-background/20 p-4">
-          <div className="flex items-center gap-2 font-mono text-[9px] tracking-widest text-primary">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
-            DATASET ONLINE
+          <div
+            className={`flex items-center gap-2 font-mono text-[9px] tracking-widest ${all.length ? "text-primary" : "text-muted-foreground"}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${all.length ? "animate-pulse bg-success" : "bg-muted-foreground"}`}
+            />
+            {all.length ? "DATASET ONLINE" : "AWAITING DATA"}
           </div>
-          <div className="mt-2 truncate text-xs text-sidebar-accent-foreground" title={sourceName}>
-            {sourceName}
+          <div
+            className="mt-2 truncate text-xs text-sidebar-accent-foreground"
+            title={sourceName || "No dataset loaded"}
+          >
+            {sourceName || "No dataset loaded"}
           </div>
           <div className="mt-2 flex items-end justify-between">
             <div>
@@ -1224,7 +1238,7 @@ function App() {
               </h1>
               <p className="mt-2 text-xs text-muted-foreground">{currentNav.caption}</p>
             </div>
-            {page < 5 && all.length > 0 && (
+            {page !== PAGE.data && all.length > 0 && (
               <button
                 className="field inline-flex items-center gap-1.5"
                 onClick={() => setShowFilters(!showFilters)}
@@ -1248,9 +1262,9 @@ function App() {
               </button>
             )}
             <button
-              className={page === 5 ? "btn-primary" : "btn-secondary"}
+              className={page === PAGE.data ? "btn-primary" : "btn-secondary"}
               onClick={() => {
-                setPage(5);
+                setPage(PAGE.data);
                 globalFileRef.current?.click();
               }}
             >
@@ -1270,7 +1284,7 @@ function App() {
               />
             </button>
           </div>
-          {page < 5 && all.length > 0 && (showFilters || active.length > 0) && (
+          {page !== PAGE.data && all.length > 0 && (showFilters || active.length > 0) && (
             <div className="panel fade-up mt-4 flex flex-wrap items-center gap-2 p-3">
               {FILTERS.filter(([key]) => has(key)).map(([key, label]) => (
                 <select
@@ -1304,7 +1318,7 @@ function App() {
         <footer className="mt-8 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4 text-[10px] text-muted-foreground">
           <span className="mr-auto">SENTINEL CX · Real data. Explainable intelligence.</span>
           <ArrowUpRight size={11} />
-          <span>{sourceName}</span>
+          <span>{sourceName || "No dataset loaded"}</span>
         </footer>
       </main>
     </div>

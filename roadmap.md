@@ -10,3 +10,4 @@
 - [x] Add customer insight, churn-risk indicators, and data-grounded AI retention recommendations.
 - [x] Preserve filters, CSV export, existing analytics, and filtered AI trend summaries.
 - [x] Add focused tests and verify the 500-row dataset, alternate-column import, filters, and responsive UI.
+- [x] Open the app on Data Management with every analytics module blank until a CSV/Excel file is imported and confirmed.
